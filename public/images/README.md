@@ -1,17 +1,27 @@
-# Portfolio Image Assets
+# Portfolio Image, CV & Certificate Assets
 
-Drop your photos and project mockups into this folder (`public/images/`) using the exact filenames below. The website will automatically render each image once present.
+## Images (`public/images/`)
+Drop your photos and project mockups into `public/images/` using the exact filenames below:
 
-- `profile-mario.jpg` — Portrait photo for the Hero section
-- `project-01-health-clustering.png` — Analisis Data Kesehatan Indonesia (PCA & K-Means Clustering)
-- `project-02-smartcity.png` — Peramalan Temperatur pada Smart City Climate Data
-- `project-03-forestfire.png` — Forest Fire Confidence Classification in Kalimantan
-- `project-04-optina.png` — OPTINA: Current Efficiency Prediction & Monitoring DSS (PT INALUM)
-- `project-05-aeris.png` — AERIS: Automated Enterprise Records & Information System (PT Pelindo TPS)
-- `project-06-blibli.png` — Business Intelligence Dashboard for IT Performance Monitoring (PT Blibli)
-- `project-07-rawatkasih.png` — Rawat Kasih Caregiver-Assistant Mobile App (GEMASTIK XVIII)
-- `project-08-umm.png` — Unilever U-Market Maker 2026 Dove Hairfall Biotin Campaign
-- `project-09-bpjs-nlp.png` — Sentiment Analysis of KRIS BPJS Policy on Twitter using Bi-LSTM
+- `profile-mario.png` (Hero portrait photo, installed)
+- `project-01-health-clustering.png` ([01] Indonesian Healthcare Cost Efficiency & Recovery Clustering)
+- `project-02-smartcity.png` ([02] Smart City Climate Temperature Forecasting)
+- `project-03-forestfire.png` ([03] Kalimantan Forest Fire Confidence Classification)
+- `project-04-optina.png` ([04] OPTINA Current Efficiency DSS, PT INALUM)
+- `project-05-aeris.png` ([05] AERIS Enterprise ISO Records System, PT Pelindo TPS)
+- `project-06-blibli.png` ([06] Blibli IT-BSC Power BI Dashboard, Top 3 & HaKI)
+- `project-07-rawatkasih.png` ([07] Rawat Kasih Mobile App, GEMASTIK XVIII Gold Medal)
+- `project-08-umm.png` ([08] Unilever U-Market Maker 2026 Dove Hairfall Biotin Campaign)
+- `project-09-bpjs-nlp.png` ([09] KRIS BPJS Policy Sentiment Analysis, Bi-LSTM)
+- `project-10-noomic.png` ([10] Noomic Gamified Financial Literacy App, FIND IT! 2025)
+- `project-11-gerigi.png` ([11] GERIGI X UKM EXPO 2025 Multi-Platform Brand & Creative Campaign)
 
-Optional secondary gallery images per case study (if desired) can also be added matching the paths in `src/data/portfolioData.ts`.
-Place your PDF CV at `public/cv/CV-Muhammad-Ridho-Utomo.pdf` to enable one-click downloads from the navbar.
+## Executive Certificates (`public/certificates/`)
+Rename and drop your UNSW Sydney × Unilever Indonesia certificate PDF here:
+
+- `public/certificates/UNSW_Unilever_Digital_Marketing_Certificate.pdf`
+
+## CV (`public/cv/`)
+Drop your PDF CV here to activate instant one-click downloads from the navbar:
+
+- `public/cv/CV-Muhammad-Ridho-Utomo.pdf`

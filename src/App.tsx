@@ -1,17 +1,51 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { CaseStudyModal } from './components/CaseStudyModal';
+import { CertificateModal } from './components/CertificateModal';
 import { ContactSection } from './components/ContactSection';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { PortfolioSection } from './components/PortfolioSection';
 import { Toast } from './components/Toast';
-import { CaseStudy, caseStudies } from './data/portfolioData';
+import {
+  CaseStudy,
+  ExecutiveCertification,
+  getSortedCaseStudies,
+  PortfolioTrack,
+} from './data/portfolioData';
+
+function readTrackFromUrl(): PortfolioTrack {
+  if (typeof window === 'undefined') return 'all';
+  const param = new URLSearchParams(window.location.search)
+    .get('track')
+    ?.toLowerCase();
+  if (param === 'data') return 'data';
+  if (param === 'marketing') return 'marketing';
+  return 'all';
+}
 
 export function App() {
+  const [activeTrack, setActiveTrack] = useState<PortfolioTrack>(() =>
+    readTrackFromUrl()
+  );
   const [selectedProject, setSelectedProject] = useState<CaseStudy | null>(null);
+  const [selectedCertificate, setSelectedCertificate] =
+    useState<ExecutiveCertification | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  const orderedCaseStudies = useMemo(
+    () => getSortedCaseStudies(activeTrack),
+    [activeTrack]
+  );
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveTrack(readTrackFromUrl());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const handleShowToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -20,27 +54,32 @@ export function App() {
     }
     toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
-    }, 3200);
+    }, 3400);
   }, []);
 
   const handleCloseModal = useCallback(() => {
     setSelectedProject(null);
   }, []);
 
+  const handleCloseCertificateModal = useCallback(() => {
+    setSelectedCertificate(null);
+  }, []);
+
   const handleNavigateModal = useCallback(
     (direction: 'prev' | 'next') => {
       if (!selectedProject) return;
-      const currentIdx = caseStudies.findIndex(
+      const currentIdx = orderedCaseStudies.findIndex(
         (item) => item.id === selectedProject.id
       );
       if (currentIdx === -1) return;
       const nextIdx =
         direction === 'next'
-          ? (currentIdx + 1) % caseStudies.length
-          : (currentIdx - 1 + caseStudies.length) % caseStudies.length;
-      setSelectedProject(caseStudies[nextIdx]);
+          ? (currentIdx + 1) % orderedCaseStudies.length
+          : (currentIdx - 1 + orderedCaseStudies.length) %
+            orderedCaseStudies.length;
+      setSelectedProject(orderedCaseStudies[nextIdx]);
     },
-    [selectedProject]
+    [selectedProject, orderedCaseStudies]
   );
 
   return (
@@ -48,9 +87,15 @@ export function App() {
       <Navbar onShowToast={handleShowToast} />
 
       <main>
-        <HeroSection />
-        <AboutSection />
-        <PortfolioSection onSelectProject={setSelectedProject} />
+        <HeroSection activeTrack={activeTrack} />
+        <AboutSection
+          activeTrack={activeTrack}
+          onVerifyCertificate={setSelectedCertificate}
+        />
+        <PortfolioSection
+          activeTrack={activeTrack}
+          onSelectProject={setSelectedProject}
+        />
         <ContactSection onShowToast={handleShowToast} />
       </main>
 
@@ -58,6 +103,12 @@ export function App() {
         project={selectedProject}
         onClose={handleCloseModal}
         onNavigate={handleNavigateModal}
+      />
+
+      <CertificateModal
+        certificate={selectedCertificate}
+        onClose={handleCloseCertificateModal}
+        onShowToast={handleShowToast}
       />
 
       <Toast message={toastMessage} />

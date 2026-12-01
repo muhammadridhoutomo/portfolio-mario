@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Award,
   BarChart3,
   Briefcase,
   CheckCircle2,
@@ -101,10 +102,26 @@ export function CaseStudyModal({
                   <span className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-[#1D4ED8]">
                     {project.category}
                   </span>
+                  {project.categoryTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-600"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                   <span className="text-xs font-medium text-slate-500">
                     {project.organization} · {project.year}
                   </span>
                 </div>
+
+                {project.specialBadge && (
+                  <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-900">
+                    <Award className="h-3.5 w-3.5 text-amber-600" />
+                    <span>{project.specialBadge}</span>
+                  </div>
+                )}
+
                 <h2
                   id="case-study-modal-title"
                   className="mt-2 font-display text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl"
@@ -358,7 +375,11 @@ export function CaseStudyModal({
               </button>
 
               <span className="hidden text-xs text-slate-500 sm:inline">
-                Press <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold">ESC</kbd> to close
+                Press{' '}
+                <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold">
+                  ESC
+                </kbd>{' '}
+                to close
               </span>
 
               <button

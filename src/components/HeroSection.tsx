@@ -2,19 +2,29 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
-  Briefcase,
+  FolderKanban,
   GraduationCap,
   MapPin,
   MessageSquare,
   Sparkles,
   Trophy,
 } from 'lucide-react';
-import { heroKpis, personalInfo } from '../data/portfolioData';
+import {
+  heroConfigByTrack,
+  personalInfo,
+  PortfolioTrack,
+} from '../data/portfolioData';
 import { SmartImage } from './SmartImage';
 
-const kpiIcons = [GraduationCap, Trophy, Award, Briefcase];
+interface HeroSectionProps {
+  activeTrack: PortfolioTrack;
+}
 
-export function HeroSection() {
+const kpiIcons = [GraduationCap, Trophy, Award, FolderKanban];
+
+export function HeroSection({ activeTrack }: HeroSectionProps) {
+  const heroConfig = heroConfigByTrack[activeTrack];
+
   return (
     <section
       id="home"
@@ -29,15 +39,16 @@ export function HeroSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Copy Column */}
           <motion.div
+            key={`hero-copy-${activeTrack}`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
             className="lg:col-span-7"
           >
             {/* Eyebrow Badge */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-200/90 bg-sky-50/90 px-4 py-1.5 text-xs font-semibold text-[#0F294A] shadow-2xs backdrop-blur-sm sm:text-sm">
-              <span className="flex h-2 w-2 rounded-full bg-sky-500 ring-4 ring-sky-500/20" />
-              <span>{personalInfo.eyebrow}</span>
+              <span className="flex h-2 w-2 shrink-0 rounded-full bg-sky-500 ring-4 ring-sky-500/20" />
+              <span>{heroConfig.badge}</span>
             </div>
 
             {/* Main Headline */}
@@ -51,10 +62,10 @@ export function HeroSection() {
 
             {/* Subheadline */}
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              {personalInfo.subheadline}
+              {heroConfig.subheadline}
             </p>
 
-            {/* Quick Location / Focus Metadata */}
+            {/* Location & Availability */}
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-sky-600" />
@@ -93,7 +104,6 @@ export function HeroSection() {
             className="lg:col-span-5"
           >
             <div className="relative mx-auto max-w-md">
-              {/* Glow behind portrait frame */}
               <div className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#0F294A]/15 via-sky-400/20 to-[#1D4ED8]/15 blur-xl" />
 
               <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-3 shadow-xl shadow-slate-900/5">
@@ -107,18 +117,17 @@ export function HeroSection() {
                   />
                 </div>
 
-                {/* Bottom Status Strip inside Portrait Card */}
                 <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/90 px-4 py-3">
                   <div>
                     <p className="font-display text-xs font-bold uppercase tracking-wider text-sky-600">
                       Core Focus Pillars
                     </p>
                     <p className="mt-0.5 text-xs font-semibold text-[#0F294A] sm:text-sm">
-                      Data Analytics · Enterprise IS · Brand Strategy
+                      {personalInfo.portraitPillars}
                     </p>
                   </div>
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F294A] font-mono text-xs font-semibold text-sky-300">
-                    09
+                    11
                   </span>
                 </div>
               </div>
@@ -126,18 +135,19 @@ export function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Quick Achievement Strip (4 KPI Cards) */}
+        {/* 4-KPI Achievement Strip */}
         <motion.div
+          key={`hero-kpis-${activeTrack}`}
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.22, ease: 'easeOut' }}
+          transition={{ duration: 0.55, delay: 0.18, ease: 'easeOut' }}
           className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4"
         >
-          {heroKpis.map((kpi, idx) => {
+          {heroConfig.kpis.map((kpi, idx) => {
             const Icon = kpiIcons[idx] ?? Award;
             return (
               <div
-                key={kpi.value}
+                key={`${activeTrack}-${kpi.value}`}
                 className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-xs backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-sky-300/80 hover:shadow-md hover:shadow-sky-900/5"
               >
                 <div className="pointer-events-none absolute right-0 top-0 h-20 w-20 rounded-bl-full bg-gradient-to-bl from-sky-100/70 to-transparent opacity-70 transition-opacity group-hover:opacity-100" />
@@ -152,7 +162,7 @@ export function HeroSection() {
                 <p className="mt-4 font-display text-xl font-extrabold tracking-tight text-[#0F294A] sm:text-2xl">
                   {kpi.value}
                 </p>
-                <p className="mt-1 text-sm font-medium text-slate-600">
+                <p className="mt-1 text-sm font-medium leading-snug text-slate-600">
                   {kpi.label}
                 </p>
               </div>

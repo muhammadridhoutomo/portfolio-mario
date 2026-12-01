@@ -52,19 +52,19 @@ export function Navbar({ onShowToast }: NavbarProps) {
       if (response.ok && !contentType.includes('text/html')) {
         const link = document.createElement('a');
         link.href = personalInfo.cvUrl;
-        link.download = 'CV-Muhammad-Ridho-Utomo.pdf';
+        link.download = personalInfo.cvFilename;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         onShowToast('Downloading CV...');
       } else {
         onShowToast(
-          'Place your CV PDF at public/cv/CV-Muhammad-Ridho-Utomo.pdf to activate instant downloads.'
+          `Place your CV PDF at public/cv/${personalInfo.cvFilename} to activate instant downloads.`
         );
       }
     } catch {
       onShowToast(
-        'Place your CV PDF at public/cv/CV-Muhammad-Ridho-Utomo.pdf to activate instant downloads.'
+        `Place your CV PDF at public/cv/${personalInfo.cvFilename} to activate instant downloads.`
       );
     }
   };
@@ -80,8 +80,8 @@ export function Navbar({ onShowToast }: NavbarProps) {
       <div
         className={`transition-all duration-300 ${
           isScrolled
-            ? 'border-b border-slate-200/80 bg-white/85 shadow-sm shadow-slate-900/5 backdrop-blur-xl'
-            : 'border-b border-transparent bg-white/70 backdrop-blur-md'
+            ? 'border-b border-slate-200/80 bg-white/88 shadow-sm shadow-slate-900/5 backdrop-blur-xl'
+            : 'border-b border-transparent bg-white/75 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -124,7 +124,11 @@ export function Navbar({ onShowToast }: NavbarProps) {
                   {isActive && (
                     <motion.span
                       layoutId="navActiveUnderline"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      transition={{
+                        type: 'spring',
+                        stiffness: 380,
+                        damping: 32,
+                      }}
                       className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9]"
                     />
                   )}
@@ -149,11 +153,17 @@ export function Navbar({ onShowToast }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
             aria-expanded={mobileOpen}
             className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200/80 bg-white text-[#0F294A] transition-colors hover:bg-slate-50 md:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
 

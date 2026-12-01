@@ -23,6 +23,24 @@ export function SmartImage({
   const [hasError, setHasError] = useState(false);
 
   if (!hasError) {
+    if (variant === 'profile') {
+      return (
+        <div
+          className={`relative overflow-hidden bg-gradient-to-b from-slate-50 via-[#EFF6FF] to-sky-100/75 ${className}`}
+        >
+          <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-75" />
+          <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-sky-300/30 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-8 -left-8 h-40 w-40 rounded-full bg-blue-500/15 blur-3xl" />
+          <img
+            src={src}
+            alt={alt}
+            onError={() => setHasError(true)}
+            className="relative z-10 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+      );
+    }
+
     return (
       <div className={`relative overflow-hidden bg-slate-100 ${className}`}>
         <img
@@ -67,7 +85,7 @@ export function SmartImage({
   const iconByCategory =
     categoryBadge === 'Data Analytics' ? (
       <BarChart3 className="h-6 w-6 text-sky-600" strokeWidth={1.75} />
-    ) : categoryBadge === 'Competition & Strategy' ? (
+    ) : categoryBadge === 'Marketing & Strategy' ? (
       <Sparkles className="h-6 w-6 text-[#1D4ED8]" strokeWidth={1.75} />
     ) : (
       <Layers className="h-6 w-6 text-[#0F294A]" strokeWidth={1.75} />

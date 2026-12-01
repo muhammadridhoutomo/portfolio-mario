@@ -1,35 +1,63 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  Award,
+  BadgeCheck,
+  BarChart3,
   Briefcase,
   Calendar,
-  Cpu,
+  Compass,
+  Database,
   GraduationCap,
-  HeartHandshake,
   Layers,
+  Megaphone,
+  ShieldCheck,
   Sparkles,
   Trophy,
   Users,
 } from 'lucide-react';
 import {
-  achievements,
   educationInfo,
-  organizationalExperiences,
+  ExecutiveCertification,
+  experiences,
+  honorsAndAwards,
   personalInfo,
-  professionalExperiences,
-  skillsData,
+  PortfolioTrack,
+  SkillGroup,
+  skillGroups,
 } from '../data/portfolioData';
+import { CertificationsShowcase } from './CertificationsShowcase';
 
-type ExperienceTab = 'professional' | 'organizational';
+interface AboutSectionProps {
+  activeTrack: PortfolioTrack;
+  onVerifyCertificate: (cert: ExecutiveCertification) => void;
+}
 
-export function AboutSection() {
-  const [activeTab, setActiveTab] = useState<ExperienceTab>('professional');
+type ExperienceTab = 'all' | 'professional' | 'organizational';
 
-  const currentExperiences =
-    activeTab === 'professional'
-      ? professionalExperiences
-      : organizationalExperiences;
+const skillIconMap: Record<SkillGroup['id'], typeof Database> = {
+  data: Database,
+  bi: BarChart3,
+  marketing: Megaphone,
+  methodologies: Compass,
+};
+
+export function AboutSection({
+  activeTrack,
+  onVerifyCertificate,
+}: AboutSectionProps) {
+  const [activeTab, setActiveTab] = useState<ExperienceTab>('all');
+
+  const filteredExperiences = useMemo(() => {
+    if (activeTab === 'all') return experiences;
+    return experiences.filter((item) => item.type === activeTab);
+  }, [activeTab]);
+
+  const professionalCount = experiences.filter(
+    (e) => e.type === 'professional'
+  ).length;
+  const organizationalCount = experiences.filter(
+    (e) => e.type === 'organizational'
+  ).length;
 
   return (
     <section
@@ -47,20 +75,21 @@ export function AboutSection() {
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] shadow-2xs">
             <Sparkles className="h-3.5 w-3.5 text-sky-500" />
-            About Me
+            About Me &amp; Credentials
           </span>
           <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             Analytical Precision Meets Strategic Execution
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Combining Information Systems engineering, data-driven intelligence,
-            and creative brand problem solving across enterprise and national arenas.
+            Combining data analytics, enterprise information systems, and
+            international executive marketing training to deliver measurable
+            digital and business outcomes.
           </p>
         </motion.div>
 
-        {/* Top Bento Grid: Bio + Education & Achievements */}
+        {/* Top Bento Row: Profile Summary + Education */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Bio Card */}
+          {/* Profile Summary Card */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -69,7 +98,7 @@ export function AboutSection() {
             className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7"
           >
             <div>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="font-display text-lg font-bold text-[#0F294A]">
                   Profile Summary
                 </h3>
@@ -77,15 +106,16 @@ export function AboutSection() {
                   Final-Year IS · ITS
                 </span>
               </div>
+
               <p className="mt-4 text-[15px] leading-relaxed text-slate-600 sm:text-base sm:leading-7">
-                {personalInfo.bio}
+                {personalInfo.aboutSummary}
               </p>
             </div>
 
             <div className="mt-6 grid grid-cols-3 gap-3 border-t border-slate-100 pt-5">
               <div className="rounded-xl bg-slate-50 px-3.5 py-3">
                 <p className="font-display text-lg font-extrabold text-[#0F294A]">
-                  09
+                  11
                 </p>
                 <p className="text-xs font-medium text-slate-500">
                   Real-Case Projects
@@ -101,93 +131,121 @@ export function AboutSection() {
               </div>
               <div className="rounded-xl bg-slate-50 px-3.5 py-3">
                 <p className="font-display text-lg font-extrabold text-[#0F294A]">
-                  5+ Roles
+                  21M+
                 </p>
                 <p className="text-xs font-medium text-slate-500">
-                  Cross-Func Leadership
+                  Organic Campaign Views
                 </p>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Education + Achievements Cards */}
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            {/* Education Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
-            >
-              <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-sky-100/80 blur-2xl" />
-              <div className="relative flex items-start gap-4">
+          {/* Education Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8 lg:col-span-5"
+          >
+            <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-sky-100/80 blur-2xl" />
+            <div className="relative">
+              <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0F294A] text-white shadow-xs">
                   <GraduationCap className="h-5 w-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-sky-600">
+                  <span className="text-xs font-bold uppercase tracking-wider text-sky-600">
                     Education
                   </span>
-                  <h3 className="mt-1 font-display text-base font-bold text-slate-900 sm:text-lg">
+                  <h3 className="font-display text-base font-bold text-slate-900 sm:text-lg">
                     {educationInfo.institution}
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-slate-600">
-                    {educationInfo.degree} ({educationInfo.period})
-                  </p>
-                  <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-sky-200/80 bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#0F294A]">
-                    <span>GPA: {educationInfo.gpa}</span>
-                  </div>
                 </div>
               </div>
-            </motion.div>
 
-            {/* Achievements Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.14 }}
-              className="flex-1 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
-            >
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100">
-                  <Trophy className="h-4 w-4" />
-                </div>
-                <h3 className="font-display text-base font-bold text-[#0F294A]">
-                  National Achievements
-                </h3>
-              </div>
+              <p className="mt-4 text-sm font-semibold text-[#0F294A]">
+                {educationInfo.degree}
+              </p>
+              <p className="mt-1.5 flex items-start gap-2 text-xs leading-relaxed text-slate-600">
+                <Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600" />
+                <span>{educationInfo.period}</span>
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                Focus: {educationInfo.focus}
+              </p>
+            </div>
 
-              <div className="mt-4 space-y-3">
-                {achievements.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 transition-colors hover:border-sky-200 hover:bg-sky-50/40"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-[#1D4ED8]">
-                        {item.year}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#0F294A] shadow-2xs ring-1 ring-slate-200/70">
-                        <Award className="h-3 w-3 text-sky-500" />
-                        {item.badge}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-sm font-bold text-slate-900">
-                      {item.title}
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-600">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
+            <div className="relative mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200/80 bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#0F294A]">
+                GPA: {educationInfo.gpa}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 bg-emerald-50/80 px-3 py-1.5 text-xs font-semibold text-emerald-800">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                UNSW × Unilever · SAP Certified
+              </span>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Experience Tabs Section */}
+        {/* Dedicated Certifications & Executive Training Section */}
+        <CertificationsShowcase
+          activeTrack={activeTrack}
+          onVerifyCertificate={onVerifyCertificate}
+        />
+
+        {/* National Honors & Scholarships Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
+        >
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100">
+              <Trophy className="h-4 w-4" />
+            </div>
+            <div>
+              <h3 className="font-display text-base font-bold text-[#0F294A]">
+                National Honors, IP Recognition &amp; Scholarships
+              </h3>
+              <p className="text-xs text-slate-500">
+                National competition medals, DJKI IP registration nomination,
+                and merit scholarship
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {honorsAndAwards.map((item) => (
+              <div
+                key={item.title}
+                className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 transition-all duration-200 hover:border-sky-200 hover:bg-white hover:shadow-xs"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-bold text-[#1D4ED8]">
+                      {item.year}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#0F294A] ring-1 ring-slate-200/80">
+                      <BadgeCheck className="h-3 w-3 text-sky-500" />
+                      {item.badge}
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-xs font-bold leading-snug text-slate-900">
+                    {item.title}
+                  </p>
+                </div>
+                <p className="mt-2 text-[11px] leading-snug text-slate-500">
+                  {item.issuer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Experience & Leadership Track */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -195,14 +253,14 @@ export function AboutSection() {
           transition={{ duration: 0.5 }}
           className="mt-8 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
         >
-          <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-6 lg:flex-row lg:items-center">
             <div>
               <h3 className="font-display text-xl font-bold text-[#0F294A]">
                 Experience &amp; Leadership Track
               </h3>
               <p className="mt-1 text-sm text-slate-600">
-                Toggle between enterprise internships, creative works, and campus
-                leadership roles.
+                Enterprise internships, creative campaign leadership, and
+                cross-functional organizational impact.
               </p>
             </div>
 
@@ -210,21 +268,27 @@ export function AboutSection() {
             <div
               role="tablist"
               aria-label="Experience categories"
-              className="inline-flex rounded-xl border border-slate-200/80 bg-slate-100/80 p-1"
+              className="inline-flex flex-wrap rounded-xl border border-slate-200/80 bg-slate-100/80 p-1"
             >
               {(
                 [
                   {
+                    id: 'all',
+                    label: 'All Roles',
+                    icon: Layers,
+                    count: experiences.length,
+                  },
+                  {
                     id: 'professional',
-                    label: 'Professional Works',
+                    label: 'Enterprise Internships',
                     icon: Briefcase,
-                    count: professionalExperiences.length,
+                    count: professionalCount,
                   },
                   {
                     id: 'organizational',
-                    label: 'Organizational & Leadership',
+                    label: 'Leadership & Creative',
                     icon: Users,
-                    count: organizationalExperiences.length,
+                    count: organizationalCount,
                   },
                 ] as const
               ).map((tab) => {
@@ -237,7 +301,7 @@ export function AboutSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`relative flex cursor-pointer items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-sm ${
+                    className={`relative flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors sm:px-3.5 ${
                       isActive
                         ? 'text-white'
                         : 'text-slate-600 hover:text-[#0F294A]'
@@ -246,11 +310,15 @@ export function AboutSection() {
                     {isActive && (
                       <motion.span
                         layoutId="experienceActiveTab"
-                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 360,
+                          damping: 30,
+                        }}
                         className="absolute inset-0 rounded-lg bg-[#0F294A] shadow-sm"
                       />
                     )}
-                    <Icon className="relative z-10 h-4 w-4" />
+                    <Icon className="relative z-10 h-3.5 w-3.5" />
                     <span className="relative z-10">{tab.label}</span>
                     <span
                       className={`relative z-10 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
@@ -267,18 +335,19 @@ export function AboutSection() {
             </div>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
-            >
-              {currentExperiences.map((exp, idx) => (
-                <div
-                  key={`${exp.organization}-${exp.role}`}
+          <motion.div
+            layout
+            className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredExperiences.map((exp, idx) => (
+                <motion.div
+                  layout
+                  key={exp.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.25 }}
                   className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/80 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/90 hover:bg-white hover:shadow-md hover:shadow-slate-900/5"
                 >
                   <div>
@@ -298,121 +367,105 @@ export function AboutSection() {
                     <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
                       {exp.organization}
                     </p>
-                    {exp.highlight && (
-                      <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
-                        {exp.highlight}
-                      </p>
-                    )}
+                    <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                      {exp.impact}
+                    </p>
                   </div>
-                </div>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-200/60 pt-3">
+                    {exp.metrics.map((metric) => (
+                      <span
+                        key={metric}
+                        className="rounded-md border border-sky-100 bg-sky-50/80 px-2 py-0.5 text-[10px] font-bold text-[#0F294A]"
+                      >
+                        {metric}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
               ))}
-            </motion.div>
-          </AnimatePresence>
+            </AnimatePresence>
+          </motion.div>
         </motion.div>
 
-        {/* Skills Bento Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Hard Skills */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-5"
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100">
-                <Layers className="h-4 w-4" />
-              </div>
-              <div>
-                <h3 className="font-display text-base font-bold text-[#0F294A]">
-                  Hard Skills
-                </h3>
-                <p className="text-xs text-slate-500">
-                  Analytics, BI &amp; Brand Marketing
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {skillsData.hardSkills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-lg border border-sky-100 bg-sky-50/70 px-3 py-1.5 text-xs font-semibold text-[#0F294A] transition-colors hover:border-sky-300 hover:bg-sky-100/70"
+        {/* Skills Bento Grid (Balanced 2x2 Layout) */}
+        <div className="mt-8">
+          <div className="mb-4">
+            <h3 className="font-display text-xl font-bold text-[#0F294A]">
+              Core Competencies &amp; Toolkit
+            </h3>
+            <p className="text-xs text-slate-500">
+              End-to-end capabilities spanning data engineering, BI dashboards,
+              digital commerce, brand strategy, and UU PDP governance
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {skillGroups.map((group) => {
+              const Icon = skillIconMap[group.id];
+              const isFeatured = Boolean(group.featured);
+              return (
+                <div
+                  key={group.id}
+                  className={
+                    isFeatured
+                      ? 'relative overflow-hidden rounded-2xl border border-[#0F294A]/20 bg-[#0F294A] p-6 text-white shadow-md'
+                      : 'rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs'
+                  }
                 >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </motion.div>
+                  {isFeatured && (
+                    <>
+                      <div className="bg-navy-grid pointer-events-none absolute inset-0 opacity-60" />
+                      <div className="pointer-events-none absolute -bottom-12 -right-12 h-36 w-36 rounded-full bg-sky-400/20 blur-2xl" />
+                    </>
+                  )}
 
-          {/* Soft Skills */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.06 }}
-            className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-3"
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#0F294A] ring-1 ring-blue-100">
-                <HeartHandshake className="h-4 w-4" />
-              </div>
-              <div>
-                <h3 className="font-display text-base font-bold text-[#0F294A]">
-                  Soft Skills
-                </h3>
-                <p className="text-xs text-slate-500">Leadership &amp; Ethos</p>
-              </div>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {skillsData.softSkills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-lg border border-slate-200/80 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </motion.div>
+                  <div className="relative z-10 flex items-center gap-3">
+                    <div
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                        isFeatured
+                          ? 'bg-white/10 text-sky-300 ring-1 ring-white/15'
+                          : 'bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100'
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h4
+                        className={`font-display text-base font-bold ${
+                          isFeatured ? 'text-white' : 'text-[#0F294A]'
+                        }`}
+                      >
+                        {group.title}
+                      </h4>
+                      <p
+                        className={`text-xs ${
+                          isFeatured ? 'text-sky-200/80' : 'text-slate-500'
+                        }`}
+                      >
+                        {group.subtitle}
+                      </p>
+                    </div>
+                  </div>
 
-          {/* Software & Tech Stack */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.12 }}
-            className="relative overflow-hidden rounded-2xl border border-[#0F294A]/15 bg-[#0F294A] p-6 text-white shadow-sm lg:col-span-4"
-          >
-            <div className="bg-navy-grid pointer-events-none absolute inset-0 opacity-60" />
-            <div className="pointer-events-none absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-sky-400/20 blur-2xl" />
-
-            <div className="relative z-10 flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-sky-300 ring-1 ring-white/15">
-                <Cpu className="h-4 w-4" />
-              </div>
-              <div>
-                <h3 className="font-display text-base font-bold text-white">
-                  Software &amp; Tech Stack
-                </h3>
-                <p className="text-xs text-sky-200/80">
-                  Production Tools &amp; Platforms
-                </p>
-              </div>
-            </div>
-
-            <div className="relative z-10 mt-4 flex flex-wrap gap-2">
-              {skillsData.techStack.map((item) => (
-                <span
-                  key={item.name}
-                  title={item.group}
-                  className="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-sky-50 backdrop-blur-xs transition-colors hover:border-sky-300/60 hover:bg-white/15"
-                >
-                  {item.name}
-                </span>
-              ))}
-            </div>
-          </motion.div>
+                  <div className="relative z-10 mt-4 flex flex-wrap gap-2">
+                    {group.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className={
+                          isFeatured
+                            ? 'rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-sky-50 backdrop-blur-xs transition-colors hover:border-sky-300/60 hover:bg-white/15'
+                            : 'rounded-lg border border-sky-100 bg-sky-50/65 px-3 py-1.5 text-xs font-semibold text-[#0F294A] transition-colors hover:border-sky-300 hover:bg-sky-100/70'
+                        }
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

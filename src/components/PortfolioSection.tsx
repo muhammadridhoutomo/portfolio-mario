@@ -1,41 +1,51 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, FolderKanban, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Award, FolderKanban, Sparkles } from 'lucide-react';
 import {
   CaseStudy,
-  caseStudies,
+  getSortedCaseStudies,
   portfolioCategories,
+  PortfolioTrack,
   ProjectCategory,
 } from '../data/portfolioData';
 import { SmartImage } from './SmartImage';
 
 interface PortfolioSectionProps {
+  activeTrack: PortfolioTrack;
   onSelectProject: (project: CaseStudy) => void;
 }
 
 const categoryBadgeStyles: Record<ProjectCategory, string> = {
   'Professional Works': 'border-blue-200 bg-blue-50 text-[#0F294A]',
   'Data Analytics': 'border-sky-200 bg-sky-50 text-sky-800',
-  'Competition & Strategy': 'border-indigo-200 bg-indigo-50 text-[#1D4ED8]',
+  'Marketing & Strategy': 'border-indigo-200 bg-indigo-50 text-[#1D4ED8]',
 };
 
-export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
+export function PortfolioSection({
+  activeTrack,
+  onSelectProject,
+}: PortfolioSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<
     'All' | ProjectCategory
   >('All');
 
+  const orderedProjects = useMemo(
+    () => getSortedCaseStudies(activeTrack),
+    [activeTrack]
+  );
+
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { All: caseStudies.length };
-    for (const project of caseStudies) {
+    const counts: Record<string, number> = { All: orderedProjects.length };
+    for (const project of orderedProjects) {
       counts[project.category] = (counts[project.category] || 0) + 1;
     }
     return counts;
-  }, []);
+  }, [orderedProjects]);
 
   const filteredProjects = useMemo(() => {
-    if (selectedCategory === 'All') return caseStudies;
-    return caseStudies.filter((p) => p.category === selectedCategory);
-  }, [selectedCategory]);
+    if (selectedCategory === 'All') return orderedProjects;
+    return orderedProjects.filter((p) => p.category === selectedCategory);
+  }, [selectedCategory, orderedProjects]);
 
   return (
     <section id="portfolio" className="relative bg-white py-20 sm:py-24">
@@ -54,11 +64,11 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
               Featured Portfolio
             </span>
             <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Selected Case Studies &amp; Real-World Impact
+              Selected Case Studies &amp; Quantified Impact
             </h2>
             <p className="mt-3 text-base text-slate-600">
-              Click any project card to explore the full analytical breakdown—from
-              problem framing and methodology to quantitative impact and tech stack.
+              Click any project card to explore the full breakdown, from business
+              context and methodology to quantitative metrics and impact.
             </p>
           </motion.div>
 
@@ -99,7 +109,11 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
                   {isActive && (
                     <motion.span
                       layoutId="portfolioFilterUnderline"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      transition={{
+                        type: 'spring',
+                        stiffness: 380,
+                        damping: 32,
+                      }}
                       className="absolute inset-x-1 -bottom-[9px] h-[3px] rounded-full bg-gradient-to-r from-[#0F294A] via-[#1D4ED8] to-[#0EA5E9] lg:-bottom-[1px]"
                     />
                   )}
@@ -147,7 +161,7 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
                     className="h-full w-full"
                   />
                   {/* Floating Number & Category Badges */}
-                  <div className="pointer-events-none absolute left-3.5 top-3.5 z-20 flex items-center gap-2">
+                  <div className="pointer-events-none absolute left-3.5 top-3.5 z-20 flex flex-wrap items-center gap-1.5 pr-3">
                     <span className="rounded-lg bg-[#0F294A]/90 px-2.5 py-1 font-mono text-xs font-bold text-white shadow-xs backdrop-blur-sm">
                       {project.number}
                     </span>
@@ -168,6 +182,16 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
                     </span>
                   </div>
 
+                  {/* Special Award / HaKI Badge */}
+                  {project.specialBadge && (
+                    <div className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-lg border border-amber-200/90 bg-amber-50/85 px-2.5 py-1 text-[11px] font-bold text-amber-900">
+                      <Award className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+                      <span className="line-clamp-1">
+                        {project.specialBadge}
+                      </span>
+                    </div>
+                  )}
+
                   <h3 className="mt-2 font-display text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-[#1D4ED8]">
                     {project.title}
                   </h3>
@@ -176,7 +200,7 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
                     {project.tagline}
                   </p>
 
-                  {/* 2-3 Highlight Metric Pills */}
+                  {/* Highlight Metric Pills */}
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {project.highlightMetrics.map((metric) => (
                       <span
