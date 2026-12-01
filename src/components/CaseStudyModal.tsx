@@ -8,6 +8,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Cpu,
+  ExternalLink,
+  FileText,
   Layers,
   Sparkles,
   Target,
@@ -361,6 +363,28 @@ export function CaseStudyModal({
                   </div>
                 </div>
               </div>
+
+              {/* Official Reports & Certificates (if attached) */}
+              {project.documents && project.documents.length > 0 && (
+                <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Verified Documents:
+                  </span>
+                  {project.documents.map((doc) => (
+                    <a
+                      key={doc.url}
+                      href={doc.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50/80 px-3.5 py-2 text-xs font-bold text-[#0F294A] transition-colors hover:border-[#1D4ED8] hover:bg-sky-100"
+                    >
+                      <FileText className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                      <span>{doc.label}</span>
+                      <ExternalLink className="h-3 w-3 text-slate-500" />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Modal Footer with Prev/Next Navigation */}

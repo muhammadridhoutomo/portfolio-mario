@@ -48,6 +48,18 @@ export interface HonorAward {
   badge: string;
 }
 
+export interface DocumentLink {
+  label: string;
+  url: string;
+  filename: string;
+}
+
+export interface SocialLink {
+  label: string;
+  url: string;
+  platform: 'instagram' | 'youtube';
+}
+
 export interface ExperienceItem {
   id: string;
   organization: string;
@@ -56,6 +68,8 @@ export interface ExperienceItem {
   type: 'professional' | 'organizational';
   impact: string;
   metrics: string[];
+  documents?: DocumentLink[];
+  links?: SocialLink[];
 }
 
 export interface SkillGroup {
@@ -102,6 +116,7 @@ export interface CaseStudy {
   image: string;
   imageLabel: string;
   gallery: GallerySlot[];
+  documents?: DocumentLink[];
 }
 
 export const personalInfo = {
@@ -110,7 +125,7 @@ export const personalInfo = {
   displayName: 'Muhammad Ridho Utomo (Mario)',
   headline: "Hi, I'm Muhammad Ridho Utomo (Mario)",
   aboutSummary:
-    'Final-year Information Systems undergraduate at Institut Teknologi Sepuluh Nopember (ITS) with a 3.77/4.00 GPA, UNSW Sydney × Unilever Digital Marketing certification (Strong Pass), and SAP S/4HANA certification. I bridge data analytics, enterprise information systems, and brand marketing strategy. My work spans machine learning decision support systems at PT INALUM, ISO document governance platforms at PT Pelindo TPS, a Top 5 national FMCG campaign for Unilever, and 21M+ organic campaign views.',
+    'Final-year Information Systems undergraduate at Institut Teknologi Sepuluh Nopember (ITS) with a 3.77/4.00 GPA, UNSW Sydney × Unilever Digital Marketing certification (Strong Pass), and SAP S/4HANA certification. I bridge data analytics, enterprise information systems, and brand marketing strategy. My work spans machine learning decision support systems at PT INALUM, ISO document governance platforms at PT Pelindo TPS, a Top 5 national FMCG campaign for Unilever, and a 21M+ organic view digital campaign for GERIGI X UKM EXPO 2025.',
   portraitPillars: 'Data Analytics · Enterprise BI · Brand Strategy',
   profileImage: '/images/profile-mario.png',
   cvUrl: '/cv/CV-Muhammad-Ridho-Utomo.pdf',
@@ -231,7 +246,7 @@ export const executiveCertifications: ExecutiveCertification[] = [
     id: 'sap-s4hana',
     title: 'SAP Certified: SAP S/4HANA with GBI 4.2',
     issuer: 'SAP University Alliances / SAP',
-    date: '2025',
+    date: '2024',
     distinctionBadge: 'SAP Certified',
     distinctionSubtext: 'Enterprise ERP Credential',
     trackTag: 'Enterprise Systems & Data',
@@ -244,6 +259,8 @@ export const executiveCertifications: ExecutiveCertification[] = [
       'Integrated Business Processes',
       'Enterprise Data Management',
     ],
+    certificateUrl: '/certificates/SAP_S4HANA_Certificate.pdf',
+    certificateFilename: 'SAP_S4HANA_Certificate.pdf',
     primaryTrack: 'data',
   },
 ];
@@ -258,8 +275,8 @@ export const honorsAndAwards: HonorAward[] = [
   {
     year: '2026',
     title: 'Top 5 National Finalist, Unilever Market Maker 2026',
-    issuer: 'PT Unilever Indonesia (Out of 151 Teams)',
-    badge: 'FMCG Strategy',
+    issuer: 'PT Unilever Indonesia (Out of 154 Teams)',
+    badge: 'Marketing Competition',
   },
   {
     year: '2025',
@@ -277,16 +294,6 @@ export const honorsAndAwards: HonorAward[] = [
 
 export const experiences: ExperienceItem[] = [
   {
-    id: 'pelindo-tps',
-    organization: 'PT Pelindo Terminal Petikemas Surabaya',
-    period: 'Aug 2026 – Oct 2026',
-    role: 'Data & Management System Intern',
-    type: 'professional',
-    impact:
-      'Processed & standardized 1,771 ISO documents across 4 document types (Guidelines, Work Instructions, Procedures, Forms) from 14 departments; built AERIS web platform digitizing upload, review, approval, and access control.',
-    metrics: ['1,771 ISO Docs', '14 Departments', '4 Document Types'],
-  },
-  {
     id: 'inalum',
     organization: 'PT Indonesia Asahan Aluminium (INALUM)',
     period: 'Dec 2025 – Feb 2026',
@@ -295,6 +302,35 @@ export const experiences: ExperienceItem[] = [
     impact:
       'Built OPTINA DSS (LightGBM H+1 CE prediction + rule-based engine) serving ~150 production operators; reduced daily monitoring by ~30 min/operator with an estimated annual cost benefit of Rp 17,500,000; managed 4-person team via SCRUM.',
     metrics: ['~150 Operators', 'Rp 17.5M/yr Benefit', '4-Person SCRUM'],
+    documents: [
+      {
+        label: 'OJT Report (PDF)',
+        url: '/certificates/INALUM_OJT_Report.pdf',
+        filename: 'INALUM_OJT_Report.pdf',
+      },
+      {
+        label: 'MAGENTA Certificate (PDF)',
+        url: '/certificates/INALUM_MAGENTA_Certificate.pdf',
+        filename: 'INALUM_MAGENTA_Certificate.pdf',
+      },
+    ],
+  },
+  {
+    id: 'pelindo-tps',
+    organization: 'PT Pelindo Terminal Petikemas Surabaya',
+    period: 'Aug 2026 – Oct 2026',
+    role: 'Data & Management System Intern',
+    type: 'professional',
+    impact:
+      'Processed & standardized 1,771 ISO documents across 4 document types (Guidelines, Work Instructions, Procedures, Forms) from 14 departments; built AERIS web platform digitizing upload, review, approval, and access control.',
+    metrics: ['1,771 ISO Docs', '14 Departments', '4 Document Types'],
+    documents: [
+      {
+        label: 'Final Project Report (PDF)',
+        url: '/certificates/PELINDO_Final_Project_Report.pdf',
+        filename: 'PELINDO_Final_Project_Report.pdf',
+      },
+    ],
   },
   {
     id: 'gerigi-ukm-expo',
@@ -305,6 +341,18 @@ export const experiences: ExperienceItem[] = [
     impact:
       'Led 3 sub-divisions (Content, Media Production, Design); drove multi-platform campaigns achieving 21M+ views, 890K+ likes, 460+ Instagram stories, and 60K+ shares.',
     metrics: ['21M+ Views', '890K+ Likes', '60K+ Shares'],
+    links: [
+      {
+        label: '@gerigiits',
+        url: 'https://www.instagram.com/gerigiits/',
+        platform: 'instagram',
+      },
+      {
+        label: '@ukmexpo_its',
+        url: 'https://www.instagram.com/ukmexpo_its/',
+        platform: 'instagram',
+      },
+    ],
   },
   {
     id: 'hmsi-its',
@@ -315,6 +363,13 @@ export const experiences: ExperienceItem[] = [
     impact:
       'Oversaw 4 departments (External Affairs, Information Media, Entrepreneurship, Social Development), managing external partnerships and organizational brand presence.',
     metrics: ['4 Departments', 'External Partnerships', 'Brand Presence'],
+    links: [
+      {
+        label: '@hmsi_its',
+        url: 'https://www.instagram.com/hmsi_its/',
+        platform: 'instagram',
+      },
+    ],
   },
   {
     id: 'asets-situbondo',
@@ -325,6 +380,13 @@ export const experiences: ExperienceItem[] = [
     impact:
       'Directed INI LHO ITS (ILITS) outreach reaching 6,000+ students across 10 high schools in Situbondo and organized a regional tryout for 115 participants.',
     metrics: ['6,000+ Students', '10 High Schools', '115 Tryout Pax'],
+    links: [
+      {
+        label: '@asets.its',
+        url: 'https://www.instagram.com/asets.its/',
+        platform: 'instagram',
+      },
+    ],
   },
   {
     id: 'its-tv',
@@ -335,6 +397,13 @@ export const experiences: ExperienceItem[] = [
     impact:
       'Executed technical operations across 50+ live streaming sessions and 25+ non-news video productions.',
     metrics: ['50+ Livestreams', '25+ Video Productions'],
+    links: [
+      {
+        label: '@itseurekatv',
+        url: 'https://www.youtube.com/@itseurekatv',
+        platform: 'youtube',
+      },
+    ],
   },
 ];
 
@@ -360,21 +429,16 @@ export const skillGroups: SkillGroup[] = [
     id: 'marketing',
     title: 'Marketing & Brand Strategy',
     subtitle: 'Consumer Insights, Social Commerce & ROI',
+    featured: true,
     skills: [
-      'Brand Planning',
-      'Brand Positioning',
+      'Brand Planning & Positioning',
       'Go-to-Market Strategy',
-      'Consumer Insights',
-      'Market Segmentation',
-      'Competitive Benchmarking',
-      'Campaign ROI Analysis',
-      'Data Storytelling',
-      'Social & Creator Commerce (TikTok Shop, Shopee Live)',
-      'KOL / KOC Economics & Campaign ROI',
-      'Indonesian Market & Cultural Strategy',
-      'UU PDP Data Privacy & Consent Governance',
-      'Owned D2C & CRM Strategy (WhatsApp)',
-      'Agile Marketing Iteration',
+      'Consumer Insights & Segmentation',
+      'Competitive Benchmarking (6P)',
+      'Campaign ROI & Growth Analytics',
+      'Social & Creator Commerce (TikTok, Shopee)',
+      'Owned D2C & WhatsApp CRM',
+      'UU PDP Consent & Data Governance',
     ],
   },
   {
@@ -407,11 +471,11 @@ export const portfolioCategories: Array<{
   id: 'All' | ProjectCategory;
   label: string;
 }> = [
-  { id: 'All', label: 'All' },
-  { id: 'Professional Works', label: 'Professional Works' },
-  { id: 'Data Analytics', label: 'Data Analytics' },
-  { id: 'Marketing & Strategy', label: 'Marketing & Strategy' },
-];
+    { id: 'All', label: 'All' },
+    { id: 'Professional Works', label: 'Professional Works' },
+    { id: 'Data Analytics', label: 'Data Analytics' },
+    { id: 'Marketing & Strategy', label: 'Marketing & Strategy' },
+  ];
 
 export const caseStudies: CaseStudy[] = [
   // ======================== PROFESSIONAL WORKS ========================
@@ -477,6 +541,18 @@ export const caseStudies: CaseStudy[] = [
         caption: 'Optional secondary screenshot: LightGBM metrics & rule-based action triggers.',
       },
     ],
+    documents: [
+      {
+        label: 'OJT Report (PDF)',
+        url: '/certificates/INALUM_OJT_Report.pdf',
+        filename: 'INALUM_OJT_Report.pdf',
+      },
+      {
+        label: 'MAGENTA Certificate (PDF)',
+        url: '/certificates/INALUM_MAGENTA_Certificate.pdf',
+        filename: 'INALUM_MAGENTA_Certificate.pdf',
+      },
+    ],
   },
   {
     id: 'aeris-pelindo',
@@ -531,6 +607,13 @@ export const caseStudies: CaseStudy[] = [
         src: '/images/project-05-aeris-workflow.png',
         label: 'Approval Stepper & Access Control',
         caption: 'Optional secondary screenshot: NIPP access requests & review workflow.',
+      },
+    ],
+    documents: [
+      {
+        label: 'Final Project Report (PDF)',
+        url: '/certificates/PELINDO_Final_Project_Report.pdf',
+        filename: 'PELINDO_Final_Project_Report.pdf',
       },
     ],
   },

@@ -7,13 +7,17 @@ import {
   Calendar,
   Compass,
   Database,
+  ExternalLink,
+  FileText,
   GraduationCap,
+  Instagram,
   Layers,
   Megaphone,
   ShieldCheck,
   Sparkles,
   Trophy,
   Users,
+  Youtube,
 } from 'lucide-react';
 import {
   educationInfo,
@@ -280,13 +284,13 @@ export function AboutSection({
                   },
                   {
                     id: 'professional',
-                    label: 'Enterprise Internships',
+                    label: 'Internships',
                     icon: Briefcase,
                     count: professionalCount,
                   },
                   {
                     id: 'organizational',
-                    label: 'Leadership & Creative',
+                    label: 'Leadership & Organizations',
                     icon: Users,
                     count: organizationalCount,
                   },
@@ -335,57 +339,251 @@ export function AboutSection({
             </div>
           </div>
 
-          <motion.div
-            layout
-            className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
-          >
-            <AnimatePresence mode="popLayout">
-              {filteredExperiences.map((exp, idx) => (
-                <motion.div
-                  layout
-                  key={exp.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.25 }}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/80 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/90 hover:bg-white hover:shadow-md hover:shadow-slate-900/5"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80">
-                        <Calendar className="h-3 w-3 text-sky-600" />
-                        {exp.period}
-                      </span>
-                      <span className="font-mono text-xs font-semibold text-slate-400">
-                        0{idx + 1}
-                      </span>
+          {activeTab === 'all' ? (
+            <div className="mt-6 space-y-8">
+              {/* Group 1: Enterprise Internships */}
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#0F294A] text-white">
+                    <Briefcase className="h-3.5 w-3.5" />
+                  </span>
+                  <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#0F294A]">
+                    Enterprise Internships ({professionalCount})
+                  </h4>
+                </div>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {experiences
+                    .filter((e) => e.type === 'professional')
+                    .map((exp, idx) => (
+                      <div
+                        key={exp.id}
+                        className="group relative flex flex-col justify-between rounded-2xl border border-blue-200/80 bg-gradient-to-b from-sky-50/45 to-[#F8FAFC]/90 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:bg-white hover:shadow-md hover:shadow-slate-900/5"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80">
+                              <Calendar className="h-3 w-3 text-sky-600" />
+                              {exp.period}
+                            </span>
+                            <span className="rounded-md bg-[#0F294A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                              Internship · 0{idx + 1}
+                            </span>
+                          </div>
+
+                          <h4 className="mt-4 font-display text-base font-bold text-[#0F294A]">
+                            {exp.role}
+                          </h4>
+                          <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
+                            {exp.organization}
+                          </p>
+                          <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                            {exp.impact}
+                          </p>
+                        </div>
+
+                        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-200/60 pt-3">
+                          {exp.metrics.map((metric) => (
+                            <span
+                              key={metric}
+                              className="rounded-md border border-sky-100 bg-white px-2 py-0.5 text-[10px] font-bold text-[#0F294A]"
+                            >
+                              {metric}
+                            </span>
+                          ))}
+                        </div>
+
+                        {exp.documents && exp.documents.length > 0 && (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {exp.documents.map((doc) => (
+                              <a
+                                key={doc.url}
+                                href={doc.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0F294A] shadow-2xs transition-colors hover:border-[#1D4ED8] hover:bg-sky-50"
+                              >
+                                <FileText className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                                <span>{doc.label}</span>
+                                <ExternalLink className="h-3 w-3 text-slate-400" />
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+              {/* Group 2: Leadership & Organizations */}
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sky-100 text-[#1D4ED8]">
+                    <Users className="h-3.5 w-3.5" />
+                  </span>
+                  <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#0F294A]">
+                    Leadership &amp; Organizational Roles ({organizationalCount})
+                  </h4>
+                </div>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+                  {experiences
+                    .filter((e) => e.type === 'organizational')
+                    .map((exp, idx) => (
+                      <div
+                        key={exp.id}
+                        className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/80 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/90 hover:bg-white hover:shadow-md hover:shadow-slate-900/5"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80">
+                              <Calendar className="h-3 w-3 text-sky-600" />
+                              {exp.period}
+                            </span>
+                            <span className="font-mono text-xs font-semibold text-slate-400">
+                              0{idx + 1}
+                            </span>
+                          </div>
+
+                          <h4 className="mt-4 font-display text-base font-bold text-[#0F294A]">
+                            {exp.role}
+                          </h4>
+                          <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
+                            {exp.organization}
+                          </p>
+                          <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                            {exp.impact}
+                          </p>
+                        </div>
+
+                        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-200/60 pt-3">
+                          {exp.metrics.map((metric) => (
+                            <span
+                              key={metric}
+                              className="rounded-md border border-sky-100 bg-sky-50/80 px-2 py-0.5 text-[10px] font-bold text-[#0F294A]"
+                            >
+                              {metric}
+                            </span>
+                          ))}
+                        </div>
+
+                        {exp.links && exp.links.length > 0 && (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {exp.links.map((link) => (
+                              <a
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F294A] shadow-2xs transition-colors hover:border-sky-300 hover:bg-sky-50"
+                              >
+                                {link.platform === 'instagram' ? (
+                                  <Instagram className="h-3 w-3 text-[#1D4ED8]" />
+                                ) : (
+                                  <Youtube className="h-3 w-3 text-red-600" />
+                                )}
+                                <span>{link.label}</span>
+                                <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <motion.div
+              layout
+              className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+            >
+              <AnimatePresence mode="popLayout">
+                {filteredExperiences.map((exp, idx) => (
+                  <motion.div
+                    layout
+                    key={exp.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.25 }}
+                    className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/80 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/90 hover:bg-white hover:shadow-md hover:shadow-slate-900/5"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80">
+                          <Calendar className="h-3 w-3 text-sky-600" />
+                          {exp.period}
+                        </span>
+                        <span className="font-mono text-xs font-semibold text-slate-400">
+                          0{idx + 1}
+                        </span>
+                      </div>
+
+                      <h4 className="mt-4 font-display text-base font-bold text-[#0F294A]">
+                        {exp.role}
+                      </h4>
+                      <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
+                        {exp.organization}
+                      </p>
+                      <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                        {exp.impact}
+                      </p>
                     </div>
 
-                    <h4 className="mt-4 font-display text-base font-bold text-[#0F294A]">
-                      {exp.role}
-                    </h4>
-                    <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
-                      {exp.organization}
-                    </p>
-                    <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
-                      {exp.impact}
-                    </p>
-                  </div>
+                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-200/60 pt-3">
+                      {exp.metrics.map((metric) => (
+                        <span
+                          key={metric}
+                          className="rounded-md border border-sky-100 bg-sky-50/80 px-2 py-0.5 text-[10px] font-bold text-[#0F294A]"
+                        >
+                          {metric}
+                        </span>
+                      ))}
+                    </div>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-200/60 pt-3">
-                    {exp.metrics.map((metric) => (
-                      <span
-                        key={metric}
-                        className="rounded-md border border-sky-100 bg-sky-50/80 px-2 py-0.5 text-[10px] font-bold text-[#0F294A]"
-                      >
-                        {metric}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                    {exp.documents && exp.documents.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {exp.documents.map((doc) => (
+                          <a
+                            key={doc.url}
+                            href={doc.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#0F294A] shadow-2xs transition-colors hover:border-[#1D4ED8] hover:bg-sky-50"
+                          >
+                            <FileText className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                            <span>{doc.label}</span>
+                            <ExternalLink className="h-3 w-3 text-slate-400" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+
+                    {exp.links && exp.links.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {exp.links.map((link) => (
+                          <a
+                            key={link.url}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F294A] shadow-2xs transition-colors hover:border-sky-300 hover:bg-sky-50"
+                          >
+                            {link.platform === 'instagram' ? (
+                              <Instagram className="h-3 w-3 text-[#1D4ED8]" />
+                            ) : (
+                              <Youtube className="h-3 w-3 text-red-600" />
+                            )}
+                            <span>{link.label}</span>
+                            <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          )}
         </motion.div>
 
         {/* Skills Bento Grid (Balanced 2x2 Layout) */}
