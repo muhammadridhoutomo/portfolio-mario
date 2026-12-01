@@ -205,7 +205,7 @@ export function ContactSection({ onShowToast }: ContactSectionProps) {
         {/* Minimal Footer */}
         <footer className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 pt-8 sm:flex-row">
           <p className="text-center text-sm text-slate-500 sm:text-left">
-            &copy; 2026 Muhammad Ridho Utomo. Built with React &amp; Tailwind CSS.
+            &copy; 2026 Muhammad Ridho Utomo.
           </p>
 
           <a

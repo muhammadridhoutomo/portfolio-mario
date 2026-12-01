@@ -28,7 +28,12 @@ export function CertificationsShowcase({
   activeTrack,
   onVerifyCertificate,
 }: CertificationsShowcaseProps) {
-  const [expandedModuleIdx, setExpandedModuleIdx] = useState<number | null>(0);
+  const [expandedByCard, setExpandedByCard] = useState<
+    Record<string, number | null>
+  >({
+    'unsw-unilever': 0,
+    'sap-s4hana': 0,
+  });
   const orderedCerts = getOrderedCertifications(activeTrack);
 
   return (
@@ -179,7 +184,7 @@ export function CertificationsShowcase({
                     </p>
                     <div className="space-y-2">
                       {cert.competencyModules.map((mod, idx) => {
-                        const isOpen = expandedModuleIdx === idx;
+                        const isOpen = expandedByCard[cert.id] === idx;
                         return (
                           <div
                             key={mod.title}
@@ -188,7 +193,10 @@ export function CertificationsShowcase({
                             <button
                               type="button"
                               onClick={() =>
-                                setExpandedModuleIdx(isOpen ? null : idx)
+                                setExpandedByCard((prev) => ({
+                                  ...prev,
+                                  [cert.id]: isOpen ? null : idx,
+                                }))
                               }
                               aria-expanded={isOpen}
                               className="flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-left"

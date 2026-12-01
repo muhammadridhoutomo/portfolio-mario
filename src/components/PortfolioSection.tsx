@@ -243,7 +243,6 @@ export function PortfolioSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5 }}
-            className="max-w-3xl"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-sky-50/70 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
               <FolderKanban className="h-3.5 w-3.5 text-sky-500" />
@@ -253,8 +252,9 @@ export function PortfolioSection({
               Selected Case Studies &amp; Quantified Impact
             </h2>
             <p className="mt-3 text-base text-slate-600">
-              Click any project card to explore the full breakdown, from business
-              context and methodology to quantitative metrics and impact.
+              Click any project card to explore the full breakdown, from
+              business context and methodology to quantitative metrics and
+              impact.
             </p>
           </motion.div>
 

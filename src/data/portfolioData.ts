@@ -73,12 +73,22 @@ export interface ExperienceItem {
   links?: SocialLink[];
 }
 
-export interface SkillGroup {
-  id: 'data' | 'bi' | 'marketing' | 'methodologies';
-  title: string;
-  subtitle: string;
-  skills: string[];
-  featured?: boolean;
+export interface SoftSkillItem {
+  name: string;
+  icon:
+    | 'Lightbulb'
+    | 'MessageSquare'
+    | 'Users'
+    | 'Handshake'
+    | 'ShieldCheck'
+    | 'BookOpen';
+}
+
+export interface SoftwareToolItem {
+  id: string;
+  name: string;
+  description: string;
+  logo: string;
 }
 
 export interface ProjectMetric {
@@ -246,20 +256,35 @@ export const executiveCertifications: ExecutiveCertification[] = [
   },
   {
     id: 'sap-s4hana',
-    title: 'SAP Certified: SAP S/4HANA with GBI 4.2',
-    issuer: 'SAP University Alliances / SAP',
-    date: '2024',
+    title: 'Introduction to SAP S/4HANA with GBI 4.2',
+    issuer: 'SAP University Alliances · Information Systems ITS',
+    date: 'November – December 2024',
     distinctionBadge: 'SAP Certified',
-    distinctionSubtext: 'Enterprise ERP Credential',
+    distinctionSubtext: 'SAP University Alliances',
+    facilitator:
+      'Mahendrawathi ER, Lecturer (Department of Information Systems, ITS)',
     trackTag: 'Enterprise Systems & Data',
     summary:
-      'Certified proficiency in enterprise resource planning (ERP) workflows, integrated business processes, and enterprise data management using SAP S/4HANA (Global Bike Inc. 4.2).',
-    skillPills: [
-      'SAP S/4HANA',
-      'Global Bike Inc. (GBI 4.2)',
-      'ERP Workflows',
-      'Integrated Business Processes',
-      'Enterprise Data Management',
+      'Hands-on enterprise resource planning (ERP) certification covering integrated business processes, SAP Fiori navigation, and enterprise data management using SAP S/4HANA (Global Bike Inc. 4.2).',
+    competencyModules: [
+      {
+        title: 'SAP Fiori & Enterprise Master Data (GBI 4.2)',
+        details:
+          'Hands-on navigation across SAP S/4HANA and SAP Fiori Launchpad using Global Bike Inc. (GBI 4.2) enterprise datasets, organizational structures, and centralized master data governance.',
+        tags: ['SAP Fiori', 'GBI 4.2', 'Master Data'],
+      },
+      {
+        title: 'End-to-End Business Process Integration',
+        details:
+          'Executing cross-functional enterprise workflows spanning Procurement (Materials Management / Procure-to-Pay), Sales Fulfillment (Sales & Distribution / Order-to-Cash), and Production Planning.',
+        tags: ['Procure-to-Pay', 'Order-to-Cash', 'MM & SD'],
+      },
+      {
+        title: 'Financial Accounting & Enterprise Reporting',
+        details:
+          'Tracking real-time general ledger postings, cost center controlling (FI/CO), and integrated operational reporting to support enterprise-wide data-driven decisions.',
+        tags: ['FI / CO', 'Real-Time Ledger', 'ERP Reporting'],
+      },
     ],
     certificateUrl: '/certificates/SAP_S4HANA_Certificate.pdf',
     certificateFilename: 'SAP_S4HANA_Certificate.pdf',
@@ -409,63 +434,93 @@ export const experiences: ExperienceItem[] = [
   },
 ];
 
-export const skillGroups: SkillGroup[] = [
+export const softSkills: SoftSkillItem[] = [
+  { name: 'Problem Solving', icon: 'Lightbulb' },
+  { name: 'Effective Communication', icon: 'MessageSquare' },
+  { name: 'Leadership', icon: 'Users' },
+  { name: 'Collaborative', icon: 'Handshake' },
+  { name: 'Commitment', icon: 'ShieldCheck' },
+  { name: 'Humble to Learn', icon: 'BookOpen' },
+];
+
+export const hardSkills: string[] = [
+  'Data Analysis',
+  'Business Intelligence',
+  'Data Visualization',
+  'SQL Querying',
+  'Data Storytelling',
+  'Brand Marketing Strategy',
+  'Consumer Insight',
+  'Marketing Analytics',
+  'Analytical Thinking',
+];
+
+export const softwareTools: SoftwareToolItem[] = [
   {
-    id: 'data',
-    title: 'Data & Analytics',
-    subtitle: 'Engineering, Modeling & Querying',
-    featured: true,
-    skills: [
-      'Python (Pandas, NumPy, Scikit-learn)',
-      'SQL',
-      'R / RStudio',
-      'Microsoft Excel (Advanced)',
-      'PostgreSQL',
-      'ETL Processes',
-      'Data Cleaning',
-      'Data Modeling',
-      'Database Design',
-    ],
+    id: 'power-bi',
+    name: 'Microsoft Power BI',
+    description: 'Interactive KPI & BI Dashboards',
+    logo: '/images/tools/power-bi.png',
   },
   {
-    id: 'marketing',
-    title: 'Marketing & Brand Strategy',
-    subtitle: 'Consumer Insights, Social Commerce & ROI',
-    featured: true,
-    skills: [
-      'Brand Planning & Positioning',
-      'Go-to-Market Strategy',
-      'Consumer Insights & Segmentation',
-      'Competitive Benchmarking (6P)',
-      'Campaign ROI & Growth Analytics',
-      'Social & Creator Commerce (TikTok, Shopee)',
-      'Owned D2C & WhatsApp CRM',
-      'UU PDP Consent & Data Governance',
-    ],
+    id: 'figma',
+    name: 'Figma',
+    description: 'UI/UX Prototyping & Design Systems',
+    logo: '/images/tools/figma.png',
   },
   {
-    id: 'bi',
-    title: 'Visualization & BI',
-    subtitle: 'Executive Dashboards & Reporting',
-    skills: [
-      'Power BI',
-      'Tableau',
-      'Looker Studio',
-      'Microsoft PowerPoint',
-      'React.js (Analytical Dashboards)',
-    ],
+    id: 'looker-studio',
+    name: 'Looker Studio',
+    description: 'Web & Marketing Data Reporting',
+    logo: '/images/tools/looker-studio.png',
   },
   {
-    id: 'methodologies',
-    title: 'Methodologies & Soft Skills',
-    subtitle: 'Delivery, Research & Leadership',
-    skills: [
-      'Agile / SCRUM',
-      'Design Thinking',
-      'Data-Driven Decision Making',
-      'Cross-Functional Leadership',
-      'Analytical & Creative Problem Solving',
-    ],
+    id: 'postgresql',
+    name: 'PostgreSQL',
+    description: 'Relational Database & SQL Querying',
+    logo: '/images/tools/postgresql.png',
+  },
+  {
+    id: 'python',
+    name: 'Python',
+    description: 'Data Analytics, ML & Backend Scripting',
+    logo: '/images/tools/python.png',
+  },
+  {
+    id: 'vscode',
+    name: 'VS Code',
+    description: 'Code Editor & Full-Stack Development',
+    logo: '/images/tools/vscode.png',
+  },
+  {
+    id: 'google-colab',
+    name: 'Google Colab',
+    description: 'Machine Learning & Time-Series Modeling',
+    logo: '/images/tools/google-colab.png',
+  },
+  {
+    id: 'excel',
+    name: 'Microsoft Excel',
+    description: 'Advanced Formulas, Financial & ROI Modeling',
+    logo: '/images/tools/excel.png',
+  },
+  {
+    id: 'trello',
+    name: 'Trello',
+    description: 'Agile / SCRUM Task & Project Management',
+    logo: '/images/tools/trello.png',
+  },
+  {
+    id: 'microsoft-office',
+    name: 'Microsoft Office',
+    description: 'Executive Decks & Documentation',
+    logo: '/images/tools/microsoft-office.png',
+  },
+  {
+    id: 'adobe',
+    name: 'Adobe Creative Suite',
+    description: 'Visual Design & Video Production',
+    logo: '/images/tools/adobe.png',
   },
 ];
 

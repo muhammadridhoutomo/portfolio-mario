@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll } from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
@@ -19,31 +19,76 @@ export function Navbar({ onShowToast }: NavbarProps) {
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const activeSectionRef = useRef('home');
+  const isScrolledRef = useRef(false);
+  const clickLockUntilRef = useRef(0);
+
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 16);
+    let rafId: number | null = null;
 
-      const scrollPos = window.scrollY + 140;
-      for (let i = navItems.length - 1; i >= 0; i--) {
-        const section = document.getElementById(navItems[i].id);
-        if (section && section.offsetTop <= scrollPos) {
-          setActiveSection(navItems[i].id);
-          break;
+    const evaluateScroll = () => {
+      rafId = null;
+      const scrollY = window.scrollY;
+
+      const nextScrolled = scrollY > 16;
+      if (nextScrolled !== isScrolledRef.current) {
+        isScrolledRef.current = nextScrolled;
+        setIsScrolled(nextScrolled);
+      }
+
+      if (Date.now() < clickLockUntilRef.current) {
+        return;
+      }
+
+      let nextSection = navItems[0].id;
+      const nearBottom =
+        window.innerHeight + scrollY >=
+        document.documentElement.scrollHeight - 80;
+
+      if (nearBottom) {
+        nextSection = navItems[navItems.length - 1].id;
+      } else {
+        const scrollPos = scrollY + 160;
+        for (let i = navItems.length - 1; i >= 0; i--) {
+          const section = document.getElementById(navItems[i].id);
+          if (section && section.offsetTop <= scrollPos) {
+            nextSection = navItems[i].id;
+            break;
+          }
         }
+      }
+
+      if (nextSection !== activeSectionRef.current) {
+        activeSectionRef.current = nextSection;
+        setActiveSection(nextSection);
+      }
+    };
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(evaluateScroll);
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    evaluateScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
+
+  const handleNavClick = (id: string) => {
+    clickLockUntilRef.current = Date.now() + 750;
+    activeSectionRef.current = id;
+    setActiveSection(id);
+    setMobileOpen(false);
+  };
 
   const handleDownloadCv = async () => {
     try {
@@ -71,23 +116,24 @@ export function Navbar({ onShowToast }: NavbarProps) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40">
-      {/* Top Scroll Progress Bar */}
+      {/* Top Scroll Progress Bar (GPU composited, zero main-thread jank) */}
       <motion.div
-        style={{ scaleX }}
-        className="h-[3px] origin-left bg-gradient-to-r from-[#0F294A] via-[#1D4ED8] to-[#0EA5E9]"
+        style={{ scaleX: scrollYProgress }}
+        className="h-[3px] origin-left bg-gradient-to-r from-[#0F294A] via-[#1D4ED8] to-[#0EA5E9] will-change-transform"
       />
 
       <div
-        className={`transition-all duration-300 ${
+        className={`transition-colors duration-200 ${
           isScrolled
-            ? 'border-b border-slate-200/80 bg-white/88 shadow-sm shadow-slate-900/5 backdrop-blur-xl'
-            : 'border-b border-transparent bg-white/75 backdrop-blur-md'
+            ? 'border-b border-slate-200/80 bg-white/92 shadow-sm shadow-slate-900/5 backdrop-blur-md'
+            : 'border-b border-transparent bg-white/80 backdrop-blur-sm'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Mark */}
           <a
             href="#home"
+            onClick={() => handleNavClick('home')}
             className="group flex items-center gap-2.5 focus:outline-none"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F294A] font-display text-sm font-extrabold tracking-tight text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
@@ -114,24 +160,19 @@ export function Navbar({ onShowToast }: NavbarProps) {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  onClick={() => handleNavClick(item.id)}
+                  className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
                     isActive
                       ? 'text-[#0F294A]'
                       : 'text-slate-600 hover:bg-slate-100/70 hover:text-[#0F294A]'
                   }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="navActiveUnderline"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9]"
-                    />
-                  )}
+                  <span
+                    className={`pointer-events-none absolute inset-x-3 -bottom-0.5 h-0.5 origin-center rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9] transition-all duration-200 ${
+                      isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+                    }`}
+                  />
                 </a>
               );
             })}
@@ -174,8 +215,8 @@ export function Navbar({ onShowToast }: NavbarProps) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.22, ease: 'easeInOut' }}
-              className="overflow-hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-xl md:hidden"
+              transition={{ duration: 0.2, ease: 'easeInOut' }}
+              className="overflow-hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md md:hidden"
             >
               <div className="flex flex-col gap-1 px-4 py-4">
                 {navItems.map((item) => {
@@ -184,7 +225,7 @@ export function Navbar({ onShowToast }: NavbarProps) {
                     <a
                       key={item.id}
                       href={`#${item.id}`}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => handleNavClick(item.id)}
                       className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
                         isActive
                           ? 'bg-sky-50 text-[#1D4ED8]'

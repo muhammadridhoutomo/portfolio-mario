@@ -2,17 +2,13 @@ import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   BadgeCheck,
-  BarChart3,
   Briefcase,
   Calendar,
-  Compass,
-  Database,
   ExternalLink,
   FileText,
   GraduationCap,
   Instagram,
   Layers,
-  Megaphone,
   ShieldCheck,
   Sparkles,
   Trophy,
@@ -26,10 +22,9 @@ import {
   honorsAndAwards,
   personalInfo,
   PortfolioTrack,
-  SkillGroup,
-  skillGroups,
 } from '../data/portfolioData';
 import { CertificationsShowcase } from './CertificationsShowcase';
+import { SkillsSection } from './SkillsSection';
 
 interface AboutSectionProps {
   activeTrack: PortfolioTrack;
@@ -37,13 +32,6 @@ interface AboutSectionProps {
 }
 
 type ExperienceTab = 'all' | 'internship' | 'leadership' | 'organization';
-
-const skillIconMap: Record<SkillGroup['id'], typeof Database> = {
-  data: Database,
-  bi: BarChart3,
-  marketing: Megaphone,
-  methodologies: Compass,
-};
 
 export function AboutSection({
   activeTrack,
@@ -78,7 +66,6 @@ export function AboutSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
-          className="max-w-3xl"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] shadow-2xs">
             <Sparkles className="h-3.5 w-3.5 text-sky-500" />
@@ -89,8 +76,7 @@ export function AboutSection({
           </h2>
           <p className="mt-3 text-base text-slate-600">
             Combining data analytics, enterprise information systems, and
-            international executive marketing training to deliver measurable
-            digital and business outcomes.
+            executive marketing training to deliver measurable business impact.
           </p>
         </motion.div>
 
@@ -194,6 +180,9 @@ export function AboutSection({
             </div>
           </motion.div>
         </div>
+
+        {/* Skills & Tools 3-Part Bento Grid */}
+        <SkillsSection />
 
         {/* Dedicated Certifications & Executive Training Section */}
         <CertificationsShowcase
@@ -666,86 +655,6 @@ export function AboutSection({
             </motion.div>
           )}
         </motion.div>
-
-        {/* Skills Bento Grid (Balanced 2x2 Layout) */}
-        <div className="mt-8">
-          <div className="mb-4">
-            <h3 className="font-display text-xl font-bold text-[#0F294A]">
-              Core Competencies &amp; Toolkit
-            </h3>
-            <p className="text-xs text-slate-500">
-              End-to-end capabilities spanning data engineering, BI dashboards,
-              digital commerce, brand strategy, and UU PDP governance
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {skillGroups.map((group) => {
-              const Icon = skillIconMap[group.id];
-              const isFeatured = Boolean(group.featured);
-              return (
-                <div
-                  key={group.id}
-                  className={
-                    isFeatured
-                      ? 'relative overflow-hidden rounded-2xl border border-[#0F294A]/20 bg-[#0F294A] p-6 text-white shadow-md'
-                      : 'rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs'
-                  }
-                >
-                  {isFeatured && (
-                    <>
-                      <div className="bg-navy-grid pointer-events-none absolute inset-0 opacity-60" />
-                      <div className="pointer-events-none absolute -bottom-12 -right-12 h-36 w-36 rounded-full bg-sky-400/20 blur-2xl" />
-                    </>
-                  )}
-
-                  <div className="relative z-10 flex items-center gap-3">
-                    <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-                        isFeatured
-                          ? 'bg-white/10 text-sky-300 ring-1 ring-white/15'
-                          : 'bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100'
-                      }`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h4
-                        className={`font-display text-base font-bold ${
-                          isFeatured ? 'text-white' : 'text-[#0F294A]'
-                        }`}
-                      >
-                        {group.title}
-                      </h4>
-                      <p
-                        className={`text-xs ${
-                          isFeatured ? 'text-sky-200/80' : 'text-slate-500'
-                        }`}
-                      >
-                        {group.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="relative z-10 mt-4 flex flex-wrap gap-2">
-                    {group.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className={
-                          isFeatured
-                            ? 'rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-sky-50 backdrop-blur-xs transition-colors hover:border-sky-300/60 hover:bg-white/15'
-                            : 'rounded-lg border border-sky-100 bg-sky-50/65 px-3 py-1.5 text-xs font-semibold text-[#0F294A] transition-colors hover:border-sky-300 hover:bg-sky-100/70'
-                        }
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
       </div>
     </section>
   );
