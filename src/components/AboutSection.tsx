@@ -119,7 +119,7 @@ export function AboutSection({
                   2 BUMN
                 </p>
                 <p className="text-xs font-medium text-slate-500">
-                  Enterprise Internships
+                  Professional Internships
                 </p>
               </div>
               <div className="rounded-xl bg-slate-50 px-3.5 py-3">
@@ -255,7 +255,7 @@ export function AboutSection({
                 Experience &amp; Leadership Track
               </h3>
               <p className="mt-1 text-sm text-slate-600">
-                Enterprise internships, creative campaign leadership, and
+                Professional internships, creative campaign leadership, and
                 cross-functional organizational impact.
               </p>
             </div>
@@ -338,14 +338,14 @@ export function AboutSection({
 
           {activeTab === 'all' ? (
             <div className="mt-6 space-y-8">
-              {/* Group 1: Enterprise Internships */}
+              {/* Group 1: Professional Internships */}
               <div>
                 <div className="mb-3 flex items-center gap-2">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[#0F294A] text-white">
                     <Briefcase className="h-3.5 w-3.5" />
                   </span>
                   <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#0F294A]">
-                    Enterprise Internships ({internshipCount})
+                    Professional Internships ({internshipCount})
                   </h4>
                 </div>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
