@@ -117,18 +117,13 @@ export function HeroSection({ activeTrack }: HeroSectionProps) {
                   />
                 </div>
 
-                <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/90 px-4 py-3">
-                  <div>
-                    <p className="font-display text-xs font-bold uppercase tracking-wider text-sky-600">
-                      Core Focus Pillars
-                    </p>
-                    <p className="mt-0.5 text-xs font-semibold text-[#0F294A] sm:text-sm">
-                      {personalInfo.portraitPillars}
-                    </p>
-                  </div>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0F294A] font-mono text-xs font-semibold text-sky-300">
-                    11
-                  </span>
+                <div className="mt-3 rounded-xl border border-slate-100 bg-slate-50/90 px-4 py-3">
+                  <p className="font-display text-xs font-bold uppercase tracking-wider text-sky-600">
+                    Core Focus Pillars
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold text-[#0F294A] sm:text-sm">
+                    {personalInfo.portraitPillars}
+                  </p>
                 </div>
               </div>
             </div>

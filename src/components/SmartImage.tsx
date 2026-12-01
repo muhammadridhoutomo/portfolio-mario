@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BarChart3, Image as ImageIcon, Layers, Sparkles, User } from 'lucide-react';
+import { BarChart3, Image as ImageIcon, Layers, Sparkles, Trophy, User } from 'lucide-react';
 
 interface SmartImageProps {
   src: string;
@@ -97,6 +97,8 @@ export function SmartImage({
       <BarChart3 className="h-6 w-6 text-sky-600" strokeWidth={1.75} />
     ) : categoryBadge === 'Marketing & Strategy' ? (
       <Sparkles className="h-6 w-6 text-[#1D4ED8]" strokeWidth={1.75} />
+    ) : categoryBadge === 'Competition' ? (
+      <Trophy className="h-6 w-6 text-amber-600" strokeWidth={1.75} />
     ) : (
       <Layers className="h-6 w-6 text-[#0F294A]" strokeWidth={1.75} />
     );

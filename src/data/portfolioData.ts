@@ -3,7 +3,8 @@ export type PortfolioTrack = 'all' | 'data' | 'marketing';
 export type ProjectCategory =
   | 'Professional Works'
   | 'Data Analytics'
-  | 'Marketing & Strategy';
+  | 'Marketing & Strategy'
+  | 'Competition';
 
 export interface HeroKpi {
   value: string;
@@ -476,6 +477,7 @@ export const portfolioCategories: Array<{
     { id: 'Professional Works', label: 'Professional Works' },
     { id: 'Data Analytics', label: 'Data Analytics' },
     { id: 'Marketing & Strategy', label: 'Marketing & Strategy' },
+    { id: 'Competition', label: 'Competition' },
   ];
 
 export const caseStudies: CaseStudy[] = [
@@ -634,18 +636,50 @@ export const caseStudies: CaseStudy[] = [
       'Replaced manual Excel silos with a unified governance platform, enforcing confidential access control via RLS and accelerating cross-department ISO audit readiness.',
     role: 'End-to-End Analyst & Developer (data cleansing, Power BI prototype, React 19 & Supabase engineering, UAT).',
     stack: ['React 19', 'Supabase (PostgreSQL + RLS)', 'Power BI', 'Excel', 'Vercel'],
-    image: '/images/project-05-aeris.png',
-    imageLabel: 'AERIS ISO Document Governance Platform',
+    image: '/images/pelindo/pelindo-01.jpg',
+    imageLabel: 'PT Pelindo TPS Port Visit & AERIS Internship',
     gallery: [
       {
-        src: '/images/project-05-aeris.png',
-        label: 'AERIS Compliance Overview',
-        caption: 'Centralized ISO document lifecycle monitoring across 14 departments.',
+        src: '/images/pelindo/pelindo-01.jpg',
+        label: 'Port Terminal Field Visit',
+        caption:
+          'First on-site field visit to the Surabaya container terminal, observing port operations and end-to-end business processes.',
       },
       {
-        src: '/images/project-05-aeris-workflow.png',
-        label: 'Approval Stepper & Access Control',
-        caption: 'Optional secondary screenshot: NIPP access requests & review workflow.',
+        src: '/images/pelindo/pelindo-02.jpg',
+        label: 'Management System Team Visit',
+        caption:
+          'Group documentation with the PT Pelindo Terminal Petikemas Management System division during our terminal visit.',
+      },
+      {
+        src: '/images/pelindo/pelindo-03.jpg',
+        label: 'System Downtime Contingency Simulation',
+        caption:
+          'Participating in an operational resilience drill simulating enterprise system downtime and emergency business continuity protocols.',
+      },
+      {
+        src: '/images/pelindo/pelindo-04.jpg',
+        label: 'Weekly Alignment Meeting',
+        caption:
+          'Weekly division progress meeting reviewing ISO document standardization milestones and AERIS platform development.',
+      },
+      {
+        src: '/images/pelindo/pelindo-05.jpg',
+        label: 'Post-Simulation Team Debrief',
+        caption:
+          'Management System team documentation following the successful completion of the system downtime contingency simulation.',
+      },
+      {
+        src: '/images/pelindo/pelindo-06.jpg',
+        label: 'Team Studio Session',
+        caption:
+          'Division photo studio session celebrating a warm, supportive, and collaborative team culture at PT Pelindo TPS.',
+      },
+      {
+        src: '/images/pelindo/pelindo-07.jpg',
+        label: 'Final Day at PT Pelindo TPS',
+        caption:
+          'Wrapping up the Data & Management System internship at PT Pelindo Terminal Petikemas Surabaya after delivering the AERIS platform.',
       },
     ],
     documents: [
@@ -700,18 +734,68 @@ export const caseStudies: CaseStudy[] = [
       'Recognized among the Top 3 Best Dashboards and nominated for official HaKI IP registration (DJKI Kemenkumham RI), empowering executives and branch leads to pinpoint logistics, order accuracy, and digital adoption gaps instantly.',
     role: 'Project Lead (8-member team), Power BI Online/Desktop setup, data model architect, and dashboard designer.',
     stack: ['Microsoft Power BI', 'Power Query (ETL)', 'Python', 'Excel', 'Star Schema'],
-    image: '/images/project-06-blibli.png',
-    imageLabel: 'PT Blibli IT-BSC Power BI Dashboard',
+    image: '/images/blibli/blibli-01-hq-cc.png',
+    imageLabel: 'PT Blibli IT-BSC Headquarters & Branch Power BI Dashboards',
     gallery: [
       {
-        src: '/images/project-06-blibli.png',
-        label: 'Headquarters Executive View',
-        caption: 'Cross-branch IT-BSC & e-commerce performance comparison.',
+        src: '/images/blibli/blibli-01-hq-cc.png',
+        label: 'HQ Dashboard: Corporate Contribution (CC)',
+        caption:
+          'Cross-branch IT budget realization (87.8%), average IT maintenance cost (Rp 47.22M), IT stability (83.7%), and IT asset utilization (82.9%).',
       },
       {
-        src: '/images/project-06-blibli-branch.png',
-        label: 'Branch Operational View',
-        caption: 'Optional secondary screenshot: Daily order accuracy & logistics SLA tracking.',
+        src: '/images/blibli/blibli-02-hq-uo.png',
+        label: 'HQ Dashboard: User Orientation (UO)',
+        caption:
+          'Page response time (81.85%), Customer Satisfaction Index (90.97%), ticket response time, retention & click rate (47.54%), and internal digital adoption (86.44%).',
+      },
+      {
+        src: '/images/blibli/blibli-03-hq-oe.png',
+        label: 'HQ Dashboard: Operational Excellence (OE)',
+        caption:
+          'IT security audit compliance (83.47%), network stability (99.77%), incident handling effectiveness (83.94%), tracking & fulfillment accuracy (97.12%), and API success rate (99.48%).',
+      },
+      {
+        src: '/images/blibli/blibli-04-hq-fo.jpeg',
+        label: 'HQ Dashboard: Future Orientation (FO)',
+        caption:
+          'IT staff training participation (76.04%), validated prototypes (77.08%), Agile adoption (83.62%), AI/ML unit implementation (40.54%), and security patch compliance (95.59%).',
+      },
+      {
+        src: '/images/blibli/blibli-05-branch-cc.png',
+        label: 'Jakarta Branch: Corporate Contribution (CC)',
+        caption:
+          'Monthly branch IT budget realization (92%), maintenance spend tracking (Rp 36.69M), infrastructure stability (90%), and asset utilization (88%).',
+      },
+      {
+        src: '/images/blibli/blibli-06-branch-uo.png',
+        label: 'Jakarta Branch: User Orientation (UO)',
+        caption:
+          'Branch-level page load time trends, CSAT tracking, customer ticket response SLA, repeat purchase retention, and employee digital tool adoption.',
+      },
+      {
+        src: '/images/blibli/blibli-07-branch-oe.png',
+        label: 'Jakarta Branch: Operational Excellence (OE)',
+        caption:
+          'Branch security audit compliance, network stability monitoring, incident resolution effectiveness (88.7%), order fulfillment accuracy, and API success rate.',
+      },
+      {
+        src: '/images/blibli/blibli-08-branch-fo.png',
+        label: 'Jakarta Branch: Future Orientation (FO)',
+        caption:
+          'Branch training & certification completion, new feature rollouts, Agile project adoption, AI/ML solution implementation (80.17%), and security patch compliance.',
+      },
+    ],
+    documents: [
+      {
+        label: 'HQ Final Report (PDF)',
+        url: '/certificates/BLIBLI_HQ_Final_Report.pdf',
+        filename: 'BLIBLI_HQ_Final_Report.pdf',
+      },
+      {
+        label: 'Branch Final Report (PDF)',
+        url: '/certificates/BLIBLI_Branch_Final_Report.pdf',
+        filename: 'BLIBLI_Branch_Final_Report.pdf',
       },
     ],
   },
@@ -785,7 +869,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'rawat-kasih-gemastik',
     number: '07',
-    category: 'Marketing & Strategy',
+    category: 'Competition',
     categoryTags: ['Consumer-Validated UX', 'AI-Assisted Health Product'],
     specialBadge: 'National Gold Medalist · GEMASTIK XVIII 2025',
     title:
@@ -912,7 +996,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'noomic-findit-2025',
     number: '10',
-    category: 'Marketing & Strategy',
+    category: 'Competition',
     categoryTags: ['Marketing & Consumer Research', 'Product Strategy'],
     specialBadge: 'National Semi-Finalist · FIND IT! 2025',
     title:

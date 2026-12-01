@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   BadgeCheck,
   BarChart3,
@@ -324,9 +324,8 @@ export function AboutSection({
                       <motion.span
                         layoutId="experienceActiveTab"
                         transition={{
-                          type: 'spring',
-                          stiffness: 360,
-                          damping: 30,
+                          duration: 0.2,
+                          ease: [0.25, 0.1, 0.25, 1],
                         }}
                         className="absolute inset-0 rounded-lg bg-[#0F294A] shadow-sm"
                       />
@@ -579,20 +578,17 @@ export function AboutSection({
             </div>
           ) : (
             <motion.div
-              layout
+              key={activeTab}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
               className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
             >
-              <AnimatePresence mode="popLayout">
-                {filteredExperiences.map((exp, idx) => (
-                  <motion.div
-                    layout
-                    key={exp.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.25 }}
-                    className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/80 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/90 hover:bg-white hover:shadow-md hover:shadow-slate-900/5"
-                  >
+              {filteredExperiences.map((exp, idx) => (
+                <div
+                  key={exp.id}
+                  className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/80 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/90 hover:bg-white hover:shadow-md hover:shadow-slate-900/5"
+                >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80">
@@ -665,9 +661,8 @@ export function AboutSection({
                         ))}
                       </div>
                     )}
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+                </div>
+              ))}
             </motion.div>
           )}
         </motion.div>
