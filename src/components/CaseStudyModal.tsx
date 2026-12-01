@@ -1,0 +1,378 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  BarChart3,
+  Briefcase,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Cpu,
+  Layers,
+  Sparkles,
+  Target,
+  TrendingUp,
+  UserCheck,
+  X,
+} from 'lucide-react';
+import { CaseStudy } from '../data/portfolioData';
+import { SmartImage } from './SmartImage';
+
+interface CaseStudyModalProps {
+  project: CaseStudy | null;
+  onClose: () => void;
+  onNavigate: (direction: 'prev' | 'next') => void;
+}
+
+export function CaseStudyModal({
+  project,
+  onClose,
+  onNavigate,
+}: CaseStudyModalProps) {
+  const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
+
+  useEffect(() => {
+    setActiveGalleryIdx(0);
+  }, [project?.id]);
+
+  useEffect(() => {
+    if (!project) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      } else if (event.key === 'ArrowRight') {
+        onNavigate('next');
+      } else if (event.key === 'ArrowLeft') {
+        onNavigate('prev');
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [project, onClose, onNavigate]);
+
+  const activeSlide =
+    project?.gallery[activeGalleryIdx] ??
+    (project
+      ? {
+          src: project.image,
+          label: project.imageLabel,
+          caption: project.tagline,
+        }
+      : null);
+
+  return (
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          key="case-study-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-3 backdrop-blur-sm sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-study-modal-title"
+        >
+          <motion.div
+            key={project.id}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.26, ease: 'easeOut' }}
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl"
+          >
+            {/* Sticky Modal Header */}
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-5 py-4 backdrop-blur-md sm:px-7 sm:py-5">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-lg bg-[#0F294A] px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                    CASE #{project.number}
+                  </span>
+                  <span className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-[#1D4ED8]">
+                    {project.category}
+                  </span>
+                  <span className="text-xs font-medium text-slate-500">
+                    {project.organization} · {project.year}
+                  </span>
+                </div>
+                <h2
+                  id="case-study-modal-title"
+                  className="mt-2 font-display text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl"
+                >
+                  {project.title}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close case study modal"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Scrollable Body */}
+            <div className="custom-scrollbar flex-1 overflow-y-auto px-5 py-6 sm:px-7">
+              {/* Tagline Lead */}
+              <p className="text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
+                {project.tagline}
+              </p>
+
+              {/* Image Gallery Slot */}
+              {activeSlide && (
+                <div className="mt-5">
+                  <div className="group overflow-hidden rounded-2xl border border-slate-200/80 shadow-xs">
+                    <div className="aspect-[16/9] w-full">
+                      <SmartImage
+                        key={activeSlide.src}
+                        src={activeSlide.src}
+                        alt={activeSlide.label}
+                        label={activeSlide.label}
+                        variant="project"
+                        categoryBadge={project.category}
+                        projectNumber={project.number}
+                        className="h-full w-full"
+                      />
+                    </div>
+                    <div className="flex flex-col justify-between gap-2 border-t border-slate-100 bg-slate-50/90 px-4 py-3 sm:flex-row sm:items-center">
+                      <p className="text-xs font-medium text-slate-600">
+                        <span className="font-semibold text-[#0F294A]">
+                          {activeSlide.label}:
+                        </span>{' '}
+                        {activeSlide.caption}
+                      </p>
+                      {project.gallery.length > 1 && (
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          {project.gallery.map((slot, index) => (
+                            <button
+                              key={slot.src}
+                              type="button"
+                              onClick={() => setActiveGalleryIdx(index)}
+                              className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                                activeGalleryIdx === index
+                                  ? 'bg-[#0F294A] text-white'
+                                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                              }`}
+                            >
+                              Slot {index + 1}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Key Metrics Cards Grid */}
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {project.metricCards.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-xl border border-sky-100 bg-gradient-to-br from-sky-50/70 to-white p-3.5 shadow-2xs"
+                  >
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                      {metric.label}
+                    </p>
+                    <p className="mt-1.5 font-display text-lg font-extrabold text-[#0F294A]">
+                      {metric.value}
+                    </p>
+                    {metric.detail && (
+                      <p className="mt-0.5 text-[11px] leading-snug text-slate-600">
+                        {metric.detail}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Background & Objectives */}
+              <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5">
+                  <div className="flex items-center gap-2 text-[#0F294A]">
+                    <Briefcase className="h-4 w-4 text-[#1D4ED8]" />
+                    <h3 className="font-display text-sm font-bold uppercase tracking-wider">
+                      Background
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {project.background}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5">
+                  <div className="flex items-center gap-2 text-[#0F294A]">
+                    <Target className="h-4 w-4 text-sky-600" />
+                    <h3 className="font-display text-sm font-bold uppercase tracking-wider">
+                      Objectives
+                    </h3>
+                  </div>
+                  <ul className="mt-3 space-y-2">
+                    {project.objectives.map((obj) => (
+                      <li
+                        key={obj}
+                        className="flex items-start gap-2 text-sm leading-relaxed text-slate-600"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
+                        <span>{obj}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Methodology / Workflow Pipeline */}
+              <div className="mt-6 rounded-2xl border border-slate-200/80 bg-white p-5">
+                <div className="flex items-center gap-2 text-[#0F294A]">
+                  <Layers className="h-4 w-4 text-[#1D4ED8]" />
+                  <h3 className="font-display text-sm font-bold uppercase tracking-wider">
+                    Methodology &amp; End-to-End Workflow
+                  </h3>
+                </div>
+                <ol className="mt-4 space-y-3">
+                  {project.methodologySteps.map((step, index) => (
+                    <li
+                      key={step}
+                      className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/75 px-3.5 py-2.5"
+                    >
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#0F294A] font-mono text-xs font-bold text-white">
+                        {index + 1}
+                      </span>
+                      <span className="text-sm leading-relaxed text-slate-700">
+                        {step}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {/* Key Features / Proposed Solutions (if present) */}
+              {project.highlightsList && project.highlightsList.length > 0 && (
+                <div className="mt-6 rounded-2xl border border-sky-200/80 bg-sky-50/45 p-5">
+                  <div className="flex items-center gap-2 text-[#0F294A]">
+                    <Sparkles className="h-4 w-4 text-sky-600" />
+                    <h3 className="font-display text-sm font-bold uppercase tracking-wider">
+                      {project.highlightsSectionTitle ?? 'Key Solutions'}
+                    </h3>
+                  </div>
+                  <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {project.highlightsList.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 rounded-xl border border-white bg-white/90 p-3 text-sm leading-relaxed text-slate-700 shadow-2xs"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Key Metrics / Analytical Summary & Impact */}
+              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div className="rounded-2xl border border-slate-200/80 bg-white p-5">
+                  <div className="flex items-center gap-2 text-[#0F294A]">
+                    <BarChart3 className="h-4 w-4 text-sky-600" />
+                    <h3 className="font-display text-sm font-bold uppercase tracking-wider">
+                      Key Metrics &amp; Results Summary
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {project.keyMetricsSummary}
+                  </p>
+                </div>
+
+                <div className="relative overflow-hidden rounded-2xl bg-[#0F294A] p-5 text-white">
+                  <div className="bg-navy-grid pointer-events-none absolute inset-0 opacity-60" />
+                  <div className="relative z-10">
+                    <div className="flex items-center gap-2 text-sky-300">
+                      <TrendingUp className="h-4 w-4" />
+                      <h3 className="font-display text-sm font-bold uppercase tracking-wider">
+                        Measurable Impact
+                      </h3>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-sky-50/95">
+                      {project.impact}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Role & Tech Stack */}
+              <div className="mt-6 grid grid-cols-1 gap-5 border-t border-slate-200/80 pt-6 md:grid-cols-2">
+                <div>
+                  <div className="flex items-center gap-2 text-[#0F294A]">
+                    <UserCheck className="h-4 w-4 text-[#1D4ED8]" />
+                    <h3 className="font-display text-sm font-bold uppercase tracking-wider">
+                      My Role
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {project.role}
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-2 text-[#0F294A]">
+                    <Cpu className="h-4 w-4 text-sky-600" />
+                    <h3 className="font-display text-sm font-bold uppercase tracking-wider">
+                      Tech Stack &amp; Methods
+                    </h3>
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-[#0F294A]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer with Prev/Next Navigation */}
+            <div className="flex items-center justify-between gap-3 border-t border-slate-200/80 bg-slate-50/90 px-5 py-3.5 sm:px-7">
+              <button
+                type="button"
+                onClick={() => onNavigate('prev')}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F294A] transition-colors hover:border-sky-300 hover:bg-sky-50"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                <span>Previous</span>
+              </button>
+
+              <span className="hidden text-xs text-slate-500 sm:inline">
+                Press <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold">ESC</kbd> to close
+              </span>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('next')}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#0F294A] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+              >
+                <span>Next Case Study</span>
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
