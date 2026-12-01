@@ -65,7 +65,7 @@ export interface ExperienceItem {
   organization: string;
   period: string;
   role: string;
-  type: 'professional' | 'organizational';
+  type: 'internship' | 'leadership' | 'organization';
   impact: string;
   metrics: string[];
   documents?: DocumentLink[];
@@ -117,6 +117,7 @@ export interface CaseStudy {
   imageLabel: string;
   gallery: GallerySlot[];
   documents?: DocumentLink[];
+  liveUrl?: string;
 }
 
 export const personalInfo = {
@@ -298,7 +299,7 @@ export const experiences: ExperienceItem[] = [
     organization: 'PT Indonesia Asahan Aluminium (INALUM)',
     period: 'Dec 2025 – Feb 2026',
     role: 'Data Analyst & DSS Developer Intern',
-    type: 'professional',
+    type: 'internship',
     impact:
       'Built OPTINA DSS (LightGBM H+1 CE prediction + rule-based engine) serving ~150 production operators; reduced daily monitoring by ~30 min/operator with an estimated annual cost benefit of Rp 17,500,000; managed 4-person team via SCRUM.',
     metrics: ['~150 Operators', 'Rp 17.5M/yr Benefit', '4-Person SCRUM'],
@@ -320,7 +321,7 @@ export const experiences: ExperienceItem[] = [
     organization: 'PT Pelindo Terminal Petikemas Surabaya',
     period: 'Aug 2026 – Oct 2026',
     role: 'Data & Management System Intern',
-    type: 'professional',
+    type: 'internship',
     impact:
       'Processed & standardized 1,771 ISO documents across 4 document types (Guidelines, Work Instructions, Procedures, Forms) from 14 departments; built AERIS web platform digitizing upload, review, approval, and access control.',
     metrics: ['1,771 ISO Docs', '14 Departments', '4 Document Types'],
@@ -333,11 +334,28 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
+    id: 'hmsi-its',
+    organization: 'Himpunan Mahasiswa Sistem Informasi (HMSI) ITS',
+    period: 'Feb 2026 – Oct 2026',
+    role: 'Vice President',
+    type: 'leadership',
+    impact:
+      'Oversaw 4 departments (External Affairs, Information Media, Entrepreneurship, Social Development), managing external partnerships and organizational brand presence.',
+    metrics: ['4 Departments', 'External Partnerships', 'Brand Presence'],
+    links: [
+      {
+        label: '@hmsi_its',
+        url: 'https://www.instagram.com/hmsi_its/',
+        platform: 'instagram',
+      },
+    ],
+  },
+  {
     id: 'gerigi-ukm-expo',
     organization: 'GERIGI X UKM EXPO 2025',
     period: 'May 2025 – Oct 2025',
     role: 'Vice Head of Creative Division',
-    type: 'organizational',
+    type: 'leadership',
     impact:
       'Led 3 sub-divisions (Content, Media Production, Design); drove multi-platform campaigns achieving 21M+ views, 890K+ likes, 460+ Instagram stories, and 60K+ shares.',
     metrics: ['21M+ Views', '890K+ Likes', '60K+ Shares'],
@@ -355,28 +373,11 @@ export const experiences: ExperienceItem[] = [
     ],
   },
   {
-    id: 'hmsi-its',
-    organization: 'Himpunan Mahasiswa Sistem Informasi (HMSI) ITS',
-    period: 'Feb 2026 – Oct 2026',
-    role: 'Vice President',
-    type: 'organizational',
-    impact:
-      'Oversaw 4 departments (External Affairs, Information Media, Entrepreneurship, Social Development), managing external partnerships and organizational brand presence.',
-    metrics: ['4 Departments', 'External Partnerships', 'Brand Presence'],
-    links: [
-      {
-        label: '@hmsi_its',
-        url: 'https://www.instagram.com/hmsi_its/',
-        platform: 'instagram',
-      },
-    ],
-  },
-  {
     id: 'asets-situbondo',
     organization: 'Forum Daerah Situbondo (ASETS)',
     period: 'Aug 2024 – Aug 2025',
     role: 'Chairman',
-    type: 'organizational',
+    type: 'leadership',
     impact:
       'Directed INI LHO ITS (ILITS) outreach reaching 6,000+ students across 10 high schools in Situbondo and organized a regional tryout for 115 participants.',
     metrics: ['6,000+ Students', '10 High Schools', '115 Tryout Pax'],
@@ -393,7 +394,7 @@ export const experiences: ExperienceItem[] = [
     organization: 'ITS TV',
     period: 'Feb 2024 – Feb 2026',
     role: 'Technical Division Staff',
-    type: 'organizational',
+    type: 'organization',
     impact:
       'Executed technical operations across 50+ live streaming sessions and 25+ non-news video productions.',
     metrics: ['50+ Livestreams', '25+ Video Productions'],
@@ -527,18 +528,56 @@ export const caseStudies: CaseStudy[] = [
       'SCRUM',
       'Vercel',
     ],
-    image: '/images/project-04-optina.png',
-    imageLabel: 'OPTINA Current Efficiency DSS Dashboard',
+    image: '/images/inalum/inalum-01.jpeg',
+    imageLabel: 'PT INALUM Data Analyst & OPTINA DSS Internship',
     gallery: [
       {
-        src: '/images/project-04-optina.png',
-        label: 'Primary DSS Dashboard',
-        caption: 'Real-time pot monitoring & H+1 Current Efficiency forecasting view.',
+        src: '/images/inalum/inalum-01.jpeg',
+        label: 'Day 1 at PT INALUM',
+        caption:
+          'Kickoff day starting the Data Analyst & DSS internship program at PT Indonesia Asahan Aluminium (INALUM).',
       },
       {
-        src: '/images/project-04-optina-detail.png',
-        label: 'Model Performance & Recommendations',
-        caption: 'Optional secondary screenshot: LightGBM metrics & rule-based action triggers.',
+        src: '/images/inalum/inalum-02.jpeg',
+        label: 'Division Onboarding',
+        caption:
+          'Initial project scoping and stakeholder onboarding session with Mr. Faisal, Head of Division.',
+      },
+      {
+        src: '/images/inalum/inalum-03.jpeg',
+        label: 'Smelting Field Visit',
+        caption:
+          'On-site operational field visit observing reduction pot (pot reduksi) operations directly on the plant floor.',
+      },
+      {
+        src: '/images/inalum/inalum-04.jpeg',
+        label: 'Carbon Plant Session',
+        caption:
+          'Technical discussion and process alignment at the PT INALUM Carbon Plant with Mr. Andika.',
+      },
+      {
+        src: '/images/inalum/inalum-05.jpeg',
+        label: 'Operational Alignment & Discovery',
+        caption:
+          'Field documentation with the PT INALUM intern team during business process discovery and data engineering alignment.',
+      },
+      {
+        src: '/images/inalum/inalum-06.jpeg',
+        label: 'Metal Tapping Scheduler Visit',
+        caption:
+          'Site visit and hands-on learning session on metal tapping scheduling workflows with Mr. Gratha and Mr. Dani.',
+      },
+      {
+        src: '/images/inalum/inalum-07.jpeg',
+        label: 'Anode Cracking Project Presentation',
+        caption:
+          'Presenting a supplementary analytical project on anode cracking with the Carbon Department.',
+      },
+      {
+        src: '/images/inalum/inalum-08.jpeg',
+        label: 'Final Project Team Collaboration',
+        caption:
+          'Cross-functional SCRUM team collaboration delivering the OPTINA Decision Support System.',
       },
     ],
     documents: [
@@ -616,6 +655,7 @@ export const caseStudies: CaseStudy[] = [
         filename: 'PELINDO_Final_Project_Report.pdf',
       },
     ],
+    liveUrl: 'https://tps-sisman.vercel.app/',
   },
   {
     id: 'bi-dashboard-blibli',

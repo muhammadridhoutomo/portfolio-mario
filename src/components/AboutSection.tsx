@@ -36,7 +36,7 @@ interface AboutSectionProps {
   onVerifyCertificate: (cert: ExecutiveCertification) => void;
 }
 
-type ExperienceTab = 'all' | 'professional' | 'organizational';
+type ExperienceTab = 'all' | 'internship' | 'leadership' | 'organization';
 
 const skillIconMap: Record<SkillGroup['id'], typeof Database> = {
   data: Database,
@@ -56,11 +56,14 @@ export function AboutSection({
     return experiences.filter((item) => item.type === activeTab);
   }, [activeTab]);
 
-  const professionalCount = experiences.filter(
-    (e) => e.type === 'professional'
+  const internshipCount = experiences.filter(
+    (e) => e.type === 'internship'
   ).length;
-  const organizationalCount = experiences.filter(
-    (e) => e.type === 'organizational'
+  const leadershipCount = experiences.filter(
+    (e) => e.type === 'leadership'
+  ).length;
+  const organizationCount = experiences.filter(
+    (e) => e.type === 'organization'
   ).length;
 
   return (
@@ -272,7 +275,7 @@ export function AboutSection({
             <div
               role="tablist"
               aria-label="Experience categories"
-              className="inline-flex flex-wrap rounded-xl border border-slate-200/80 bg-slate-100/80 p-1"
+              className="inline-flex max-w-full shrink-0 flex-nowrap items-center overflow-x-auto rounded-xl border border-slate-200/80 bg-slate-100/80 p-1"
             >
               {(
                 [
@@ -283,16 +286,22 @@ export function AboutSection({
                     count: experiences.length,
                   },
                   {
-                    id: 'professional',
+                    id: 'internship',
                     label: 'Internships',
                     icon: Briefcase,
-                    count: professionalCount,
+                    count: internshipCount,
                   },
                   {
-                    id: 'organizational',
-                    label: 'Leadership & Organizations',
+                    id: 'leadership',
+                    label: 'Leadership',
+                    icon: Trophy,
+                    count: leadershipCount,
+                  },
+                  {
+                    id: 'organization',
+                    label: 'Organization',
                     icon: Users,
-                    count: organizationalCount,
+                    count: organizationCount,
                   },
                 ] as const
               ).map((tab) => {
@@ -305,7 +314,7 @@ export function AboutSection({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`relative flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors sm:px-3.5 ${
+                    className={`relative flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
                       isActive
                         ? 'text-white'
                         : 'text-slate-600 hover:text-[#0F294A]'
@@ -348,12 +357,12 @@ export function AboutSection({
                     <Briefcase className="h-3.5 w-3.5" />
                   </span>
                   <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#0F294A]">
-                    Enterprise Internships ({professionalCount})
+                    Enterprise Internships ({internshipCount})
                   </h4>
                 </div>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {experiences
-                    .filter((e) => e.type === 'professional')
+                    .filter((e) => e.type === 'internship')
                     .map((exp, idx) => (
                       <div
                         key={exp.id}
@@ -414,19 +423,96 @@ export function AboutSection({
                 </div>
               </div>
 
-              {/* Group 2: Leadership & Organizations */}
+              {/* Group 2: Leadership (3) */}
               <div>
                 <div className="mb-3 flex items-center gap-2">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sky-100 text-[#1D4ED8]">
+                    <Trophy className="h-3.5 w-3.5" />
+                  </span>
+                  <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#0F294A]">
+                    Leadership ({leadershipCount})
+                  </h4>
+                </div>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  {experiences
+                    .filter((e) => e.type === 'leadership')
+                    .map((exp, idx) => (
+                      <div
+                        key={exp.id}
+                        className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/80 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300/90 hover:bg-white hover:shadow-md hover:shadow-slate-900/5"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80">
+                              <Calendar className="h-3 w-3 text-sky-600" />
+                              {exp.period}
+                            </span>
+                            <span className="font-mono text-xs font-semibold text-slate-400">
+                              0{idx + 1}
+                            </span>
+                          </div>
+
+                          <h4 className="mt-4 font-display text-base font-bold text-[#0F294A]">
+                            {exp.role}
+                          </h4>
+                          <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
+                            {exp.organization}
+                          </p>
+                          <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                            {exp.impact}
+                          </p>
+                        </div>
+
+                        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-200/60 pt-3">
+                          {exp.metrics.map((metric) => (
+                            <span
+                              key={metric}
+                              className="rounded-md border border-sky-100 bg-sky-50/80 px-2 py-0.5 text-[10px] font-bold text-[#0F294A]"
+                            >
+                              {metric}
+                            </span>
+                          ))}
+                        </div>
+
+                        {exp.links && exp.links.length > 0 && (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {exp.links.map((link) => (
+                              <a
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F294A] shadow-2xs transition-colors hover:border-sky-300 hover:bg-sky-50"
+                              >
+                                {link.platform === 'instagram' ? (
+                                  <Instagram className="h-3 w-3 text-[#1D4ED8]" />
+                                ) : (
+                                  <Youtube className="h-3 w-3 text-red-600" />
+                                )}
+                                <span>{link.label}</span>
+                                <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                </div>
+              </div>
+
+              {/* Group 3: Organization (1) */}
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
                     <Users className="h-3.5 w-3.5" />
                   </span>
                   <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#0F294A]">
-                    Leadership &amp; Organizational Roles ({organizationalCount})
+                    Organization ({organizationCount})
                   </h4>
                 </div>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {experiences
-                    .filter((e) => e.type === 'organizational')
+                    .filter((e) => e.type === 'organization')
                     .map((exp, idx) => (
                       <div
                         key={exp.id}

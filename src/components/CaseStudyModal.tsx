@@ -10,6 +10,7 @@ import {
   Cpu,
   ExternalLink,
   FileText,
+  Globe,
   Layers,
   Sparkles,
   Target,
@@ -37,6 +38,30 @@ export function CaseStudyModal({
     setActiveGalleryIdx(0);
   }, [project?.id]);
 
+  const gallerySlides = project
+    ? project.gallery.length > 0
+      ? project.gallery
+      : [
+          {
+            src: project.image,
+            label: project.imageLabel,
+            caption: project.tagline,
+          },
+        ]
+    : [];
+
+  const goToPrevSlide = () => {
+    if (gallerySlides.length <= 1) return;
+    setActiveGalleryIdx(
+      (prev) => (prev - 1 + gallerySlides.length) % gallerySlides.length
+    );
+  };
+
+  const goToNextSlide = () => {
+    if (gallerySlides.length <= 1) return;
+    setActiveGalleryIdx((prev) => (prev + 1) % gallerySlides.length);
+  };
+
   useEffect(() => {
     if (!project) return;
 
@@ -60,15 +85,7 @@ export function CaseStudyModal({
     };
   }, [project, onClose, onNavigate]);
 
-  const activeSlide =
-    project?.gallery[activeGalleryIdx] ??
-    (project
-      ? {
-          src: project.image,
-          label: project.imageLabel,
-          caption: project.tagline,
-        }
-      : null);
+  const activeSlide = gallerySlides[activeGalleryIdx] ?? null;
 
   return (
     <AnimatePresence>
@@ -149,43 +166,114 @@ export function CaseStudyModal({
                 {project.tagline}
               </p>
 
-              {/* Image Gallery Slot */}
+              {/* Smooth Continuous Sliding Image Gallery */}
               {activeSlide && (
                 <div className="mt-5">
-                  <div className="group overflow-hidden rounded-2xl border border-slate-200/80 shadow-xs">
-                    <div className="aspect-[16/9] w-full">
-                      <SmartImage
-                        key={activeSlide.src}
-                        src={activeSlide.src}
-                        alt={activeSlide.label}
-                        label={activeSlide.label}
-                        variant="project"
-                        categoryBadge={project.category}
-                        projectNumber={project.number}
-                        className="h-full w-full"
-                      />
+                  <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900/5">
+                      <motion.div
+                        animate={{ x: `-${activeGalleryIdx * 100}%` }}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 240,
+                          damping: 30,
+                          mass: 0.85,
+                        }}
+                        drag={gallerySlides.length > 1 ? 'x' : false}
+                        dragConstraints={{ left: 0, right: 0 }}
+                        dragElastic={0.18}
+                        onDragEnd={(_, info) => {
+                          if (info.offset.x < -50 || info.velocity.x < -400) {
+                            goToNextSlide();
+                          } else if (
+                            info.offset.x > 50 ||
+                            info.velocity.x > 400
+                          ) {
+                            goToPrevSlide();
+                          }
+                        }}
+                        className={`flex h-full w-full will-change-transform ${
+                          gallerySlides.length > 1
+                            ? 'cursor-grab active:cursor-grabbing'
+                            : ''
+                        }`}
+                      >
+                        {gallerySlides.map((slot) => (
+                          <div
+                            key={slot.src}
+                            className="h-full min-w-full shrink-0"
+                          >
+                            <SmartImage
+                              src={slot.src}
+                              alt={slot.label}
+                              label={slot.label}
+                              variant="project"
+                              categoryBadge={project.category}
+                              projectNumber={project.number}
+                              className="h-full w-full"
+                              eager
+                              disableHoverZoom
+                            />
+                          </div>
+                        ))}
+                      </motion.div>
+
+                      {gallerySlides.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={goToPrevSlide}
+                            aria-label="Previous photo"
+                            className="absolute left-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/60 text-white shadow-md backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-[#0F294A] active:scale-95"
+                          >
+                            <ChevronLeft className="h-5 w-5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={goToNextSlide}
+                            aria-label="Next photo"
+                            className="absolute right-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/60 text-white shadow-md backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-[#0F294A] active:scale-95"
+                          >
+                            <ChevronRight className="h-5 w-5" />
+                          </button>
+                          <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-full bg-slate-900/70 px-2.5 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
+                            {activeGalleryIdx + 1} / {gallerySlides.length}
+                          </span>
+                        </>
+                      )}
                     </div>
-                    <div className="flex flex-col justify-between gap-2 border-t border-slate-100 bg-slate-50/90 px-4 py-3 sm:flex-row sm:items-center">
-                      <p className="text-xs font-medium text-slate-600">
-                        <span className="font-semibold text-[#0F294A]">
-                          {activeSlide.label}:
-                        </span>{' '}
-                        {activeSlide.caption}
-                      </p>
-                      {project.gallery.length > 1 && (
-                        <div className="flex shrink-0 items-center gap-1.5">
-                          {project.gallery.map((slot, index) => (
+
+                    <div className="flex flex-col justify-between gap-2.5 border-t border-slate-100 bg-slate-50/90 px-4 py-3 sm:flex-row sm:items-center">
+                      <AnimatePresence mode="wait">
+                        <motion.p
+                          key={activeSlide.src}
+                          initial={{ opacity: 0, y: 4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.18 }}
+                          className="text-xs font-medium text-slate-600"
+                        >
+                          <span className="font-semibold text-[#0F294A]">
+                            {activeSlide.label}:
+                          </span>{' '}
+                          {activeSlide.caption}
+                        </motion.p>
+                      </AnimatePresence>
+
+                      {gallerySlides.length > 1 && (
+                        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                          {gallerySlides.map((slot, index) => (
                             <button
                               key={slot.src}
                               type="button"
                               onClick={() => setActiveGalleryIdx(index)}
-                              className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                              className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all duration-200 ${
                                 activeGalleryIdx === index
-                                  ? 'bg-[#0F294A] text-white'
+                                  ? 'bg-[#0F294A] text-white shadow-2xs'
                                   : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
                               }`}
                             >
-                              Slot {index + 1}
+                              {index + 1}
                             </button>
                           ))}
                         </div>
@@ -364,13 +452,26 @@ export function CaseStudyModal({
                 </div>
               </div>
 
-              {/* Official Reports & Certificates (if attached) */}
-              {project.documents && project.documents.length > 0 && (
+              {/* Official Reports, Certificates & Live App Link (if attached) */}
+              {((project.documents && project.documents.length > 0) ||
+                project.liveUrl) && (
                 <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-5">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Verified Documents:
+                    Links &amp; Documents:
                   </span>
-                  {project.documents.map((doc) => (
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F294A] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#1D4ED8]"
+                    >
+                      <Globe className="h-3.5 w-3.5 text-sky-300" />
+                      <span>Open Live Website</span>
+                      <ExternalLink className="h-3 w-3 text-sky-200" />
+                    </a>
+                  )}
+                  {project.documents?.map((doc) => (
                     <a
                       key={doc.url}
                       href={doc.url}

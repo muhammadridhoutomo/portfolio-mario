@@ -170,6 +170,12 @@ export function PortfolioSection({
                     >
                       {project.category}
                     </span>
+                    {project.liveUrl && (
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-600/95 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs backdrop-blur-sm">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-200" />
+                        Live App
+                      </span>
+                    )}
                   </div>
                 </div>
 

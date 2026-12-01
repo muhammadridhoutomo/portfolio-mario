@@ -9,6 +9,8 @@ interface SmartImageProps {
   categoryBadge?: string;
   projectNumber?: string;
   className?: string;
+  eager?: boolean;
+  disableHoverZoom?: boolean;
 }
 
 export function SmartImage({
@@ -19,6 +21,8 @@ export function SmartImage({
   categoryBadge,
   projectNumber,
   className = '',
+  eager = false,
+  disableHoverZoom = false,
 }: SmartImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -47,8 +51,14 @@ export function SmartImage({
           src={src}
           alt={alt}
           onError={() => setHasError(true)}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          loading="lazy"
+          draggable={false}
+          className={`h-full w-full select-none object-cover ${
+            disableHoverZoom
+              ? ''
+              : 'transition-transform duration-500 group-hover:scale-105'
+          }`}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
         />
       </div>
     );
