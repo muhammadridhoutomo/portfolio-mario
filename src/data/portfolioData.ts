@@ -76,12 +76,12 @@ export interface ExperienceItem {
 export interface SoftSkillItem {
   name: string;
   icon:
-    | 'Lightbulb'
-    | 'MessageSquare'
-    | 'Users'
-    | 'Handshake'
-    | 'ShieldCheck'
-    | 'BookOpen';
+  | 'Lightbulb'
+  | 'MessageSquare'
+  | 'Users'
+  | 'Handshake'
+  | 'ShieldCheck'
+  | 'BookOpen';
 }
 
 export interface SoftwareToolItem {
@@ -539,7 +539,7 @@ export const caseStudies: CaseStudy[] = [
   // ======================== PROFESSIONAL WORKS ========================
   {
     id: 'optina-inalum',
-    number: '04',
+    number: '01',
     category: 'Professional Works',
     categoryTags: ['Predictive ML DSS', 'Enterprise Analytics'],
     title: 'OPTINA: Current Efficiency Prediction & Monitoring DSS (PT INALUM)',
@@ -585,7 +585,7 @@ export const caseStudies: CaseStudy[] = [
       'SCRUM',
       'Vercel',
     ],
-    image: '/images/inalum/inalum-01.jpeg',
+    image: '/images/inalum/inalum-08.jpeg',
     imageLabel: 'PT INALUM Data Analyst & OPTINA DSS Internship',
     gallery: [
       {
@@ -652,7 +652,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'aeris-pelindo',
-    number: '05',
+    number: '02',
     category: 'Professional Works',
     categoryTags: ['Enterprise Governance', 'Full-Stack Data Platform'],
     title: 'AERIS: Automated Enterprise Records & Information System (PT Pelindo TPS)',
@@ -748,7 +748,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'bi-dashboard-blibli',
-    number: '06',
+    number: '03',
     category: 'Professional Works',
     categoryTags: ['Business Intelligence', 'E-Commerce Analytics'],
     specialBadge: 'Top 3 Best Dashboard · HaKI Candidate (DJKI Kemenkumham RI)',
@@ -861,7 +861,7 @@ export const caseStudies: CaseStudy[] = [
     number: '08',
     category: 'Marketing & Strategy',
     categoryTags: ['FMCG Brand Strategy', 'Financial ROI Modeling'],
-    specialBadge: 'Top 5 National Finalist · Out of 151 Teams',
+    specialBadge: 'Top 5 National Finalist · Out of 154 Teams',
     title:
       'Unilever U-Market Maker 2026: Dove Hairfall Biotin Brand & O2O Campaign',
     organization: 'PT Unilever Indonesia (Grha Unilever Final Pitch)',
@@ -869,12 +869,12 @@ export const caseStudies: CaseStudy[] = [
     tagline:
       'Integrated Rp 8.27B O2O brand strategy shifting consumer mindset from #SalahFokus to #ScalpFokus ("Piece of Me") with ~55% projected ROI.',
     highlightMetrics: [
-      'Top 5 / 151 Teams',
+      'Top 5 / 154 Teams',
       'Rp 8.27B Plan · ~55% ROI',
       'n=111 Consumer Survey',
     ],
     background:
-      'Primary research revealed 94% of consumers rely solely on shampoo for hair fall and 84.5% do not realize the root cause starts at the scalp. Built a comprehensive FMCG brand & financial plan for Dove Hairfall Biotin Series out of 151 competing teams.',
+      'Primary research revealed 94% of consumers rely solely on shampoo for hair fall and 84.5% do not realize the root cause starts at the scalp. Built a comprehensive FMCG brand & financial plan for Dove Hairfall Biotin Series out of 154 competing teams.',
     objectives: [
       'Reframe category perception from strand-only care (#SalahFokus) to scalp-root care (#ScalpFokus).',
       'Combine analytical rigor (primary survey n=111, 6P competitive benchmarking, Rp 8.27B financial ROI model) with iconic O2O & experiential brand activations.',
@@ -888,7 +888,7 @@ export const caseStudies: CaseStudy[] = [
       'Full P&L, ROI (~55%), NPV (Rp 4.58B) & 5.7-month payback modeling pitched at Grha Unilever',
     ],
     keyMetricsSummary:
-      'Top 5 National Finalist out of 151 teams: Rp 8.27B investment, Rp 12.85B projected return (~55% ROI), Rp 4.58B NPV (5.7-month payback), 10–12M monthly commuter reach, 3,500+ product trials, and +30% projected brand awareness.',
+      'Top 5 National Finalist out of 154 teams: Rp 8.27B investment, Rp 12.85B projected return (~55% ROI), Rp 4.58B NPV (5.7-month payback), 10–12M monthly commuter reach, 3,500+ product trials, and +30% projected brand awareness.',
     metricCards: [
       { label: 'Projected ROI', value: '~55%', detail: 'Rp 8.27B inv → Rp 12.85B return' },
       { label: 'Projected NPV', value: 'Rp 4.58B', detail: '5.7-month payback period' },
@@ -902,7 +902,7 @@ export const caseStudies: CaseStudy[] = [
       'Dove Hair Fair Experiential Event featuring on-ground scalp diagnostics, product sampling, and community engagement.',
     ],
     impact:
-      'Selected Top 5 National Finalist out of 151 teams and pitched live at Grha Unilever with a commercially defensible Rp 4.58B NPV growth blueprint.',
+      'Selected Top 5 National Finalist out of 154 teams and pitched live at Grha Unilever with a commercially defensible Rp 4.58B NPV growth blueprint.',
     role: 'Consumer research lead, 6P competitor analyst, campaign strategist, financial ROI modeler & final presenter.',
     stack: [
       'Consumer Insights',
@@ -911,19 +911,74 @@ export const caseStudies: CaseStudy[] = [
       'OOH & O2O Activation',
       'Experiential Marketing',
     ],
-    image: '/images/project-08-umm.png',
-    imageLabel: 'Dove Hairfall Biotin #ScalpFokus Campaign Visuals',
+    image: '/images/unilever/unilever-07.jpg',
+    imageLabel: 'Unilever U-Market Maker 2026 Final Pitch at Grha Unilever',
     gallery: [
       {
-        src: '/images/project-08-umm.png',
-        label: 'Campaign Key Visual & O2O Activation',
-        caption: 'Bus Handle OOH, Paper Doll O2O & Dove Hair Fair experiential blueprint.',
+        src: '/images/unilever/unilever-01.jpg',
+        label: 'First Brainstorming with Team AMAN AJA',
+        caption:
+          'Initial kickoff meeting and strategic brainstorming session with Team AMAN AJA to frame the Dove Hairfall Biotin consumer challenge.',
+      },
+      {
+        src: '/images/unilever/unilever-02.jpg',
+        label: 'Suroboyo Bus OOH Campaign Shoot',
+        caption:
+          'On-location 3-minute campaign video shoot aboard Suroboyo Bus bringing the #ScalpFokus Bus Handle OOH activation concept to life.',
+      },
+      {
+        src: '/images/unilever/unilever-03.jpg',
+        label: 'Top 57 Semifinal Pitch Deck Submission',
+        caption:
+          'Completing and submitting our data-backed brand strategy and financial ROI pitch deck to advance among the Top 57 teams nationwide.',
+      },
+      {
+        src: '/images/unilever/unilever-04.jpg',
+        label: 'Late-Night Semifinal Video Production',
+        caption:
+          'Early-morning filming and production sprint preparing the semifinal case study video submission ahead of the national stage.',
+      },
+      {
+        src: '/images/unilever/unilever-05.jpg',
+        label: 'Arrival at Grha Unilever Indonesia',
+        caption:
+          'Arriving at Grha Unilever Indonesia headquarters in BSD for the national semifinal and final stages of U-Market Maker 2026.',
+      },
+      {
+        src: '/images/unilever/unilever-06.jpg',
+        label: 'Day 1 National Semifinalists Gathering',
+        caption:
+          'Group photo with fellow Unilever U-Market Maker 2026 national semifinalists on Day 1 at Grha Unilever.',
+      },
+      {
+        src: '/images/unilever/unilever-07.jpg',
+        label: 'Final Pitch for the Top 3 Stage',
+        caption:
+          'Delivering our final live presentation at Grha Unilever, pitching the Rp 8.27B #ScalpFokus O2O brand plan and ~55% projected ROI.',
+      },
+      {
+        src: '/images/unilever/unilever-08.jpg',
+        label: 'Unilever U-Market Maker 2026 Cohort',
+        caption:
+          'Closing celebration and group photo alongside all Unilever U-Market Maker 2026 finalists and Unilever Indonesia leaders.',
+      },
+    ],
+    documents: [
+      {
+        label: 'Final Pitch Deck (PDF)',
+        url: '/certificates/UNILEVER_UMM_Final_Deck_AMAN_AJA.pdf',
+        filename: 'UNILEVER_UMM_Final_Deck_AMAN_AJA.pdf',
+      },
+      {
+        label: 'Executive One-Pager (PDF)',
+        url: '/certificates/UNILEVER_UMM_OnePager_AMAN_AJA.pdf',
+        filename: 'UNILEVER_UMM_OnePager_AMAN_AJA.pdf',
       },
     ],
   },
   {
     id: 'rawat-kasih-gemastik',
-    number: '07',
+    number: '10',
     category: 'Competition',
     categoryTags: ['Consumer-Validated UX', 'AI-Assisted Health Product'],
     specialBadge: 'National Gold Medalist · GEMASTIK XVIII 2025',
@@ -991,7 +1046,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'gerigi-ukm-expo-2025',
-    number: '11',
+    number: '09',
     category: 'Marketing & Strategy',
     categoryTags: ['Marketing & Brand', 'Campaign Analytics'],
     title: 'GERIGI X UKM EXPO 2025: Multi-Platform Brand & Creative Campaign',
@@ -1050,7 +1105,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'noomic-findit-2025',
-    number: '10',
+    number: '11',
     category: 'Competition',
     categoryTags: ['Marketing & Consumer Research', 'Product Strategy'],
     specialBadge: 'National Semi-Finalist · FIND IT! 2025',
@@ -1117,7 +1172,7 @@ export const caseStudies: CaseStudy[] = [
   // ======================== DATA ANALYTICS ========================
   {
     id: 'smart-city-climate-forecasting',
-    number: '02',
+    number: '04',
     category: 'Data Analytics',
     categoryTags: ['Time Series Forecasting', 'Deep Learning'],
     title: 'Smart City Climate Temperature Forecasting (Time Series & Deep Learning)',
@@ -1167,7 +1222,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'forest-fire-kalimantan',
-    number: '03',
+    number: '05',
     category: 'Data Analytics',
     categoryTags: ['Geospatial ML', 'Gradient Boosting'],
     title:
@@ -1218,7 +1273,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'sentiment-kris-bpjs',
-    number: '09',
+    number: '06',
     category: 'Data Analytics',
     categoryTags: ['NLP & Social Listening', 'Deep Learning'],
     title: 'Public Sentiment Analysis & Social Listening of KRIS BPJS Policy (Bi-LSTM)',
@@ -1264,7 +1319,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'health-clustering-id',
-    number: '01',
+    number: '07',
     category: 'Data Analytics',
     categoryTags: ['Unsupervised ML', 'Cost Efficiency'],
     title:
@@ -1315,34 +1370,24 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+const unifiedProjectOrder: string[] = [
+  'optina-inalum',
+  'aeris-pelindo',
+  'bi-dashboard-blibli',
+  'smart-city-climate-forecasting',
+  'forest-fire-kalimantan',
+  'sentiment-kris-bpjs',
+  'health-clustering-id',
+  'unilever-market-maker-2026',
+  'gerigi-ukm-expo-2025',
+  'rawat-kasih-gemastik',
+  'noomic-findit-2025',
+];
+
 export const projectOrderByTrack: Record<PortfolioTrack, string[]> = {
-  all: caseStudies.map((c) => c.id),
-  data: [
-    'optina-inalum',
-    'aeris-pelindo',
-    'bi-dashboard-blibli',
-    'smart-city-climate-forecasting',
-    'forest-fire-kalimantan',
-    'sentiment-kris-bpjs',
-    'health-clustering-id',
-    'unilever-market-maker-2026',
-    'noomic-findit-2025',
-    'rawat-kasih-gemastik',
-    'gerigi-ukm-expo-2025',
-  ],
-  marketing: [
-    'unilever-market-maker-2026',
-    'gerigi-ukm-expo-2025',
-    'noomic-findit-2025',
-    'rawat-kasih-gemastik',
-    'bi-dashboard-blibli',
-    'sentiment-kris-bpjs',
-    'aeris-pelindo',
-    'optina-inalum',
-    'health-clustering-id',
-    'smart-city-climate-forecasting',
-    'forest-fire-kalimantan',
-  ],
+  all: unifiedProjectOrder,
+  data: unifiedProjectOrder,
+  marketing: unifiedProjectOrder,
 };
 
 export function getSortedCaseStudies(track: PortfolioTrack): CaseStudy[] {

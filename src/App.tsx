@@ -10,6 +10,7 @@ import { Toast } from './components/Toast';
 import {
   CaseStudy,
   ExecutiveCertification,
+  executiveCertifications,
   getSortedCaseStudies,
   PortfolioTrack,
 } from './data/portfolioData';
@@ -28,15 +29,36 @@ export function App() {
   const [activeTrack, setActiveTrack] = useState<PortfolioTrack>(() =>
     readTrackFromUrl()
   );
-  const [selectedProject, setSelectedProject] = useState<CaseStudy | null>(null);
-  const [selectedCertificate, setSelectedCertificate] =
-    useState<ExecutiveCertification | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
+    null
+  );
+  const [selectedCertId, setSelectedCertId] = useState<
+    ExecutiveCertification['id'] | null
+  >(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
   const orderedCaseStudies = useMemo(
     () => getSortedCaseStudies(activeTrack),
     [activeTrack]
+  );
+
+  const selectedProject = useMemo(
+    () =>
+      selectedProjectId
+        ? orderedCaseStudies.find((item) => item.id === selectedProjectId) ??
+          null
+        : null,
+    [selectedProjectId, orderedCaseStudies]
+  );
+
+  const selectedCertificate = useMemo(
+    () =>
+      selectedCertId
+        ? executiveCertifications.find((cert) => cert.id === selectedCertId) ??
+          null
+        : null,
+    [selectedCertId]
   );
 
   useEffect(() => {
@@ -57,19 +79,30 @@ export function App() {
     }, 3400);
   }, []);
 
-  const handleCloseModal = useCallback(() => {
-    setSelectedProject(null);
+  const handleSelectProject = useCallback((project: CaseStudy) => {
+    setSelectedProjectId(project.id);
   }, []);
 
+  const handleCloseModal = useCallback(() => {
+    setSelectedProjectId(null);
+  }, []);
+
+  const handleSelectCertificate = useCallback(
+    (cert: ExecutiveCertification) => {
+      setSelectedCertId(cert.id);
+    },
+    []
+  );
+
   const handleCloseCertificateModal = useCallback(() => {
-    setSelectedCertificate(null);
+    setSelectedCertId(null);
   }, []);
 
   const handleNavigateModal = useCallback(
     (direction: 'prev' | 'next') => {
-      if (!selectedProject) return;
+      if (!selectedProjectId) return;
       const currentIdx = orderedCaseStudies.findIndex(
-        (item) => item.id === selectedProject.id
+        (item) => item.id === selectedProjectId
       );
       if (currentIdx === -1) return;
       const nextIdx =
@@ -77,9 +110,9 @@ export function App() {
           ? (currentIdx + 1) % orderedCaseStudies.length
           : (currentIdx - 1 + orderedCaseStudies.length) %
             orderedCaseStudies.length;
-      setSelectedProject(orderedCaseStudies[nextIdx]);
+      setSelectedProjectId(orderedCaseStudies[nextIdx].id);
     },
-    [selectedProject, orderedCaseStudies]
+    [selectedProjectId, orderedCaseStudies]
   );
 
   return (
@@ -90,11 +123,11 @@ export function App() {
         <HeroSection activeTrack={activeTrack} />
         <AboutSection
           activeTrack={activeTrack}
-          onVerifyCertificate={setSelectedCertificate}
+          onVerifyCertificate={handleSelectCertificate}
         />
         <PortfolioSection
           activeTrack={activeTrack}
-          onSelectProject={setSelectedProject}
+          onSelectProject={handleSelectProject}
         />
         <ContactSection onShowToast={handleShowToast} />
       </main>
