@@ -17,6 +17,7 @@ import {
   TrendingUp,
   UserCheck,
   X,
+  Youtube,
 } from 'lucide-react';
 import { CaseStudy } from '../data/portfolioData';
 import { SmartImage } from './SmartImage';
@@ -452,9 +453,10 @@ export function CaseStudyModal({
                 </div>
               </div>
 
-              {/* Official Reports, Certificates & Live App Link (if attached) */}
+              {/* Official Reports, Certificates, Video & Live App Link (if attached) */}
               {((project.documents && project.documents.length > 0) ||
-                project.liveUrl) && (
+                project.liveUrl ||
+                project.youtubeUrl) && (
                 <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-5">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                     Links &amp; Documents:
@@ -469,6 +471,18 @@ export function CaseStudyModal({
                       <Globe className="h-3.5 w-3.5 text-sky-300" />
                       <span>Open Live Website</span>
                       <ExternalLink className="h-3 w-3 text-sky-200" />
+                    </a>
+                  )}
+                  {project.youtubeUrl && (
+                    <a
+                      href={project.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50/85 px-3.5 py-2 text-xs font-bold text-red-900 transition-colors hover:border-red-400 hover:bg-red-100"
+                    >
+                      <Youtube className="h-3.5 w-3.5 text-red-600" />
+                      <span>Watch on YouTube</span>
+                      <ExternalLink className="h-3 w-3 text-red-500" />
                     </a>
                   )}
                   {project.documents?.map((doc) => (

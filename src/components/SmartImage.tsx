@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BarChart3, Image as ImageIcon, Layers, Sparkles, Trophy, User } from 'lucide-react';
 
 interface SmartImageProps {
@@ -25,6 +25,10 @@ export function SmartImage({
   disableHoverZoom = false,
 }: SmartImageProps) {
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
 
   if (!hasError) {
     if (variant === 'profile') {

@@ -129,6 +129,7 @@ export interface CaseStudy {
   gallery: GallerySlot[];
   documents?: DocumentLink[];
   liveUrl?: string;
+  youtubeUrl?: string;
 }
 
 export const personalInfo = {
@@ -1034,13 +1035,69 @@ export const caseStudies: CaseStudy[] = [
       'System Usability Scale (SUS)',
       'CNN Concept',
     ],
-    image: '/images/project-07-rawatkasih.png',
-    imageLabel: 'Rawat Kasih Mobile App High-Fidelity Prototype',
+    image: '/images/gemastik/gemastik-08.jpg',
+    imageLabel: 'Team INNOVATE, GEMASTIK XVIII 2025 UX Design Gold Medalists',
     gallery: [
       {
-        src: '/images/project-07-rawatkasih.png',
-        label: 'Caregiver, Medication & CNN Classification Flows',
-        caption: 'High-fidelity Figma prototype validated with SUS 88+ (+16%).',
+        src: '/images/gemastik/gemastik-01.jpg',
+        label: 'Team INNOVATE Kickoff Meeting (February 2025)',
+        caption:
+          'First kickoff meeting of Team INNOVATE in February 2025, aligning on our GEMASTIK XVIII UX Design roadmap and defining our mission to support elderly caregivers.',
+      },
+      {
+        src: '/images/gemastik/gemastik-02.jpg',
+        label: 'First Nursing Home Field Visit (April 2025)',
+        caption:
+          'Initial contextual inquiry and empathetic field visit to a local Panti Wredha in April 2025, observing elderly care routines and interviewing caretakers on daily workflow challenges.',
+      },
+      {
+        src: '/images/gemastik/gemastik-03.jpg',
+        label: 'Research Site Finalization at Panti Wredha',
+        caption:
+          'Confirming our official research partner site while observing the extensive stacks of manual paper logbooks used to track daily elderly care and medication schedules.',
+      },
+      {
+        src: '/images/gemastik/gemastik-04.jpg',
+        label: 'Second Alignment Visit with Panti Wredha Surya Management',
+        caption:
+          'Second on-site alignment session with the management team of Rumah Usiawan Panti Surya to map institutional care protocols, caregiver shift handoffs, and stakeholder needs.',
+      },
+      {
+        src: '/images/gemastik/gemastik-05.jpg',
+        label: 'First Usability Testing with Caregivers (August 2025)',
+        caption:
+          'Conducting our inaugural hands-on usability testing session directly with caregivers (pramurukti) at Panti Wredha Surya to validate Rawat Kasih flows and collect SUS feedback.',
+      },
+      {
+        src: '/images/gemastik/gemastik-06.jpg',
+        label: 'Communal Mentoring & Progress Review',
+        caption:
+          'Communal progress review and mentoring session with our ITS faculty advisor, refining heuristic evaluation findings, CNN feature flows, and final competition pitch clarity.',
+      },
+      {
+        src: '/images/gemastik/gemastik-07.jpg',
+        label: 'Gold Medal UX Design GEMASTIK XVIII 2025',
+        caption:
+          'Alhamdulillah, Team INNOVATE was officially crowned National Gold Medalist (1st Place) in Division IV UX Design at the GEMASTIK XVIII 2025 National Finals.',
+      },
+      {
+        src: '/images/gemastik/gemastik-08.jpg',
+        label: 'Team INNOVATE, National Gold Medalists',
+        caption:
+          'Official studio portrait of Team INNOVATE representing Institut Teknologi Sepuluh Nopember (ITS) with our GEMASTIK XVIII 2025 UX Design Gold Medals.',
+      },
+    ],
+    youtubeUrl: 'https://www.youtube.com/watch?v=vPSgJePathU',
+    documents: [
+      {
+        label: 'Final Report (PDF)',
+        url: '/certificates/GEMASTIK_RawatKasih_Final_Report.pdf',
+        filename: 'GEMASTIK_RawatKasih_Final_Report.pdf',
+      },
+      {
+        label: 'Exhibition Poster (PDF)',
+        url: '/certificates/GEMASTIK_RawatKasih_Poster.pdf',
+        filename: 'GEMASTIK_RawatKasih_Poster.pdf',
       },
     ],
   },
@@ -1093,13 +1150,44 @@ export const caseStudies: CaseStudy[] = [
       'Figma',
       'Cross-Functional Leadership',
     ],
-    image: '/images/project-11-gerigi.png',
-    imageLabel: 'GERIGI X UKM EXPO 2025 Campaign Showcase',
+    image: '/images/gerex/gerex-06.jpg',
+    imageLabel: 'GERIGI X UKM EXPO 2025 Creative Division',
     gallery: [
       {
-        src: '/images/project-11-gerigi.png',
-        label: 'Multi-Platform Campaign Highlights',
-        caption: '21M+ views, 890K+ likes, 460+ Instagram stories & 60K+ shares.',
+        src: '/images/gerex/gerex-01.jpg',
+        label: 'GERIGI X UKM EXPO 2025 Teaser Production',
+        caption:
+          'On-location filming wrap with the cast and creative production crew for the official GERIGI X UKM EXPO 2025 teaser video, setting the visual tone and momentum for the multi-platform launch.',
+      },
+      {
+        src: '/images/gerex/gerex-02.jpg',
+        label: 'Cross-Division Video Content Collaboration',
+        caption:
+          'Behind-the-scenes shoot collaborating across committee divisions to co-produce engaging short-form video assets and narrative storytelling for Instagram Reels and TikTok.',
+      },
+      {
+        src: '/images/gerex/gerex-03.jpg',
+        label: 'Day 1 GERIGI X UKM EXPO 2025',
+        caption:
+          'Kickoff day with the Creative Division team coordinating real-time event documentation, rapid social media publishing, and live Instagram Story coverage across campus.',
+      },
+      {
+        src: '/images/gerex/gerex-04.jpg',
+        label: 'Day 2 GERIGI X UKM EXPO 2025',
+        caption:
+          'Creative Division team on the main outdoor stage during Day 2 of GERIGI X UKM EXPO 2025, capturing peak event highlights and high-velocity audience engagement.',
+      },
+      {
+        src: '/images/gerex/gerex-05.jpg',
+        label: 'Day 3 GERIGI X UKM EXPO 2025 Wrap-Up',
+        caption:
+          'Celebrating the successful conclusion of the three-day flagship event after delivering 460+ live Instagram Stories and driving 21M+ organic multi-platform views.',
+      },
+      {
+        src: '/images/gerex/gerex-06.jpg',
+        label: 'Creative Division Studio Portrait',
+        caption:
+          'Official studio photo session with the full Creative Division spanning the Content, Media Production, and Design sub-divisions behind GERIGI X UKM EXPO 2025.',
       },
     ],
   },
@@ -1158,13 +1246,34 @@ export const caseStudies: CaseStudy[] = [
       'Gamification Design',
       'Figma',
     ],
-    image: '/images/project-10-noomic.png',
-    imageLabel: 'Noomic Gamified Financial Literacy App Concept',
+    image: '/images/noomic/noomic-01.jpg',
+    imageLabel: 'Team INNOVATE, FIND IT! 2025 Noomic Project',
     gallery: [
       {
-        src: '/images/project-10-noomic.png',
-        label: 'Noomic Product Strategy & 4 Core Modules',
-        caption: 'NoomiLearn, NoomiTrack, NoomiRank & NoomiConnect backed by n=76 survey.',
+        src: '/images/noomic/noomic-01.jpg',
+        label: 'FIND IT! 2025 Strategy & Brainstorming Meetup',
+        caption:
+          'Team INNOVATE brainstorming session at campus to define Noomic’s flashcard-based gamification concept, Gen-Z survey framework, and core product modules for FIND IT! 2025.',
+      },
+      {
+        src: '/images/noomic/noomic-02.jpg',
+        label: 'Noomic Deliverable Video Production',
+        caption:
+          'Behind-the-scenes filming session producing the official Noomic product walkthrough and concept pitch video for the FIND IT! 2025 UX competition.',
+      },
+      {
+        src: '/images/noomic/noomic-03.jpg',
+        label: 'Final Submission Meetup',
+        caption:
+          'Late-night team meetup wrapping up the final video edit, UX proposal document, and competition deliverables ahead of the FIND IT! 2025 submission deadline.',
+      },
+    ],
+    youtubeUrl: 'https://youtu.be/tgalUlG-vo8',
+    documents: [
+      {
+        label: 'UX Competition Proposal (PDF)',
+        url: '/certificates/FINDIT_Noomic_Proposal.pdf',
+        filename: 'FINDIT_Noomic_Proposal.pdf',
       },
     ],
   },
