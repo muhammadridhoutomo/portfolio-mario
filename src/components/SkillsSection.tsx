@@ -79,39 +79,39 @@ export function SkillsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45 }}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+            className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
           >
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-5">
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100">
                   <HeartHandshake className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="font-display text-base font-bold text-[#0F294A]">
+                  <h3 className="font-display text-xl font-bold text-[#0F294A]">
                     Soft Skills
-                  </h4>
-                  <p className="text-xs text-slate-500">
+                  </h3>
+                  <p className="mt-0.5 text-sm text-slate-600">
                     Leadership, Collaboration &amp; Work Ethic
                   </p>
                 </div>
               </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
+              <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 font-mono text-xs font-semibold text-slate-600">
                 {softSkills.length}
               </span>
             </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {softSkills.map((item) => {
                 const Icon = softSkillIconMap[item.icon];
                 return (
                   <div
                     key={item.name}
-                    className="flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-slate-50/75 px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50/60 hover:shadow-xs"
+                    className="flex items-center gap-3 rounded-xl border border-slate-200/90 bg-slate-50/75 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50/60 hover:shadow-xs"
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[#1D4ED8] shadow-2xs ring-1 ring-slate-200/70">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#1D4ED8] shadow-2xs ring-1 ring-slate-200/70">
                       <Icon className="h-4 w-4" />
                     </span>
-                    <span className="text-xs font-semibold text-[#0F294A] sm:text-sm">
+                    <span className="text-sm font-semibold text-[#0F294A]">
                       {item.name}
                     </span>
                   </div>
@@ -126,23 +126,23 @@ export function SkillsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: 0.06 }}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+            className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
           >
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-5">
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100">
                   <Layers className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="font-display text-base font-bold text-[#0F294A]">
+                  <h3 className="font-display text-xl font-bold text-[#0F294A]">
                     Hard Skills
-                  </h4>
-                  <p className="text-xs text-slate-500">
+                  </h3>
+                  <p className="mt-0.5 text-sm text-slate-600">
                     Data Analytics, BI &amp; Brand Marketing
                   </p>
                 </div>
               </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
+              <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 font-mono text-xs font-semibold text-slate-600">
                 {hardSkills.length}
               </span>
             </div>
@@ -151,7 +151,7 @@ export function SkillsSection() {
               {hardSkills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center rounded-xl border border-sky-200/80 bg-sky-50/75 px-3.5 py-2 text-xs font-semibold text-[#0F294A] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8]/40 hover:bg-sky-100/75 hover:shadow-2xs sm:text-sm"
+                  className="inline-flex items-center rounded-xl border border-sky-200/80 bg-sky-50/75 px-4 py-2.5 text-sm font-semibold text-[#0F294A] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8]/40 hover:bg-sky-100/75 hover:shadow-2xs"
                 >
                   {skill}
                 </span>
@@ -166,24 +166,24 @@ export function SkillsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45 }}
-          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+          className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
         >
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F294A] text-sky-300 shadow-xs">
+          <div className="flex flex-col justify-between gap-3 border-b border-slate-100 pb-6 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F294A] text-sky-300 shadow-xs">
                 <Cpu className="h-5 w-5" />
               </div>
               <div>
-                <h4 className="font-display text-base font-bold text-[#0F294A]">
+                <h3 className="font-display text-xl font-bold text-[#0F294A]">
                   Software &amp; Tools
-                </h4>
-                <p className="text-xs text-slate-500">
+                </h3>
+                <p className="mt-0.5 text-sm text-slate-600">
                   Hover any tool to inspect how I apply it across analytics,
-                  design, and delivery
+                  design, and delivery.
                 </p>
               </div>
             </div>
-            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
+            <span className="inline-flex w-fit shrink-0 items-center rounded-full border border-sky-200 bg-sky-50 px-3 py-1 font-mono text-xs font-semibold text-[#0F294A]">
               {softwareTools.length} Tools
             </span>
           </div>
@@ -193,7 +193,7 @@ export function SkillsSection() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
+            className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
           >
             {softwareTools.map((tool) => (
               <motion.div
@@ -202,19 +202,19 @@ export function SkillsSection() {
                 whileHover={{ scale: 1.04 }}
                 transition={{ duration: 0.18, ease: 'easeOut' }}
                 tabIndex={0}
-                className="group relative flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/80 px-3 py-4 text-center transition-colors duration-200 hover:border-sky-300 hover:bg-white hover:shadow-md hover:shadow-slate-900/5 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                className="group relative flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-[#F8FAFC]/80 px-3.5 py-5 text-center transition-colors duration-200 hover:border-sky-300 hover:bg-white hover:shadow-md hover:shadow-slate-900/5 focus:outline-none focus:ring-2 focus:ring-sky-400"
               >
                 {/* Hover Tooltip Above Tile */}
                 <div
                   role="tooltip"
-                  className="pointer-events-none absolute -top-2 left-1/2 z-30 w-44 -translate-x-1/2 -translate-y-full rounded-xl bg-[#0F294A] px-3 py-2 text-center text-[11px] font-medium leading-snug text-white opacity-0 shadow-lg transition-all duration-200 group-hover:-translate-y-[calc(100%+4px)] group-hover:opacity-100 group-focus:-translate-y-[calc(100%+4px)] group-focus:opacity-100"
+                  className="pointer-events-none absolute -top-2 left-1/2 z-30 w-48 -translate-x-1/2 -translate-y-full rounded-xl bg-[#0F294A] px-3.5 py-2 text-center text-xs font-medium leading-snug text-white opacity-0 shadow-lg transition-all duration-200 group-hover:-translate-y-[calc(100%+4px)] group-hover:opacity-100 group-focus:-translate-y-[calc(100%+4px)] group-focus:opacity-100"
                 >
                   {tool.description}
                   <span className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-[#0F294A]" />
                 </div>
 
                 {/* Brand Logo */}
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-2 shadow-2xs ring-1 ring-slate-200/70">
+                <div className="flex h-13 w-13 items-center justify-center rounded-xl bg-white p-2.5 shadow-2xs ring-1 ring-slate-200/70">
                   <img
                     src={tool.logo}
                     alt={`${tool.name} logo`}
@@ -224,7 +224,7 @@ export function SkillsSection() {
                 </div>
 
                 {/* Tool Name */}
-                <span className="mt-3 text-xs font-bold leading-snug text-[#0F294A]">
+                <span className="mt-3 text-sm font-bold leading-snug text-[#0F294A]">
                   {tool.name}
                 </span>
               </motion.div>

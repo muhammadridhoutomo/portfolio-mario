@@ -6,6 +6,7 @@ import {
   Calendar,
   ExternalLink,
   FileText,
+  Globe,
   GraduationCap,
   Instagram,
   Layers,
@@ -92,7 +93,7 @@ export function AboutSection({
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="font-display text-lg font-bold text-[#0F294A]">
+                <h3 className="font-display text-xl font-bold text-[#0F294A]">
                   Profile Summary
                 </h3>
                 <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-[#1D4ED8]">
@@ -151,7 +152,7 @@ export function AboutSection({
                   <span className="text-xs font-bold uppercase tracking-wider text-sky-600">
                     Education
                   </span>
-                  <h3 className="font-display text-base font-bold text-slate-900 sm:text-lg">
+                  <h3 className="font-display text-lg font-bold text-[#0F294A] sm:text-xl">
                     {educationInfo.institution}
                   </h3>
                 </div>
@@ -160,11 +161,11 @@ export function AboutSection({
               <p className="mt-4 text-sm font-semibold text-[#0F294A]">
                 {educationInfo.degree}
               </p>
-              <p className="mt-1.5 flex items-start gap-2 text-xs leading-relaxed text-slate-600">
-                <Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600" />
+              <p className="mt-1.5 flex items-start gap-2 text-sm leading-relaxed text-slate-600">
+                <Calendar className="mt-1 h-3.5 w-3.5 shrink-0 text-sky-600" />
                 <span>{educationInfo.period}</span>
               </p>
-              <p className="mt-3 text-xs leading-relaxed text-slate-500">
+              <p className="mt-3 text-sm leading-relaxed text-slate-500">
                 Focus: {educationInfo.focus}
               </p>
             </div>
@@ -196,24 +197,24 @@ export function AboutSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
+          className="mt-8 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
         >
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100">
-              <Trophy className="h-4 w-4" />
+          <div className="flex items-start gap-3 border-b border-slate-100 pb-6">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-[#1D4ED8] ring-1 ring-sky-100">
+              <Trophy className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-base font-bold text-[#0F294A]">
-                National Honors, IP Recognition &amp; Scholarships
+              <h3 className="font-display text-xl font-bold text-[#0F294A]">
+                Honors, Awards, IP Recognition &amp; Scholarships
               </h3>
-              <p className="text-xs text-slate-500">
-                National competition medals, DJKI IP registration nomination,
-                and merit scholarship
+              <p className="mt-0.5 text-sm text-slate-600">
+                International and national competition awards, DJKI IP
+                registration nomination, and merit scholarship.
               </p>
             </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {honorsAndAwards.map((item) => (
               <div
                 key={item.title}
@@ -221,19 +222,19 @@ export function AboutSection({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold text-[#1D4ED8]">
+                    <span className="font-mono text-xs font-bold text-[#1D4ED8]">
                       {item.year}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#0F294A] ring-1 ring-slate-200/80">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#0F294A] ring-1 ring-slate-200/80">
                       <BadgeCheck className="h-3 w-3 text-sky-500" />
                       {item.badge}
                     </span>
                   </div>
-                  <p className="mt-2.5 text-xs font-bold leading-snug text-slate-900">
+                  <p className="mt-3 text-sm font-bold leading-snug text-slate-900">
                     {item.title}
                   </p>
                 </div>
-                <p className="mt-2 text-[11px] leading-snug text-slate-500">
+                <p className="mt-2.5 text-xs leading-snug text-slate-500">
                   {item.issuer}
                 </p>
               </div>
@@ -373,7 +374,7 @@ export function AboutSection({
                           <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
                             {exp.organization}
                           </p>
-                          <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                          <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                             {exp.impact}
                           </p>
                         </div>
@@ -411,7 +412,7 @@ export function AboutSection({
                 </div>
               </div>
 
-              {/* Group 2: Leadership (3) */}
+              {/* Group 2: Leadership */}
               <div>
                 <div className="mb-3 flex items-center gap-2">
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-sky-100 text-[#1D4ED8]">
@@ -421,7 +422,7 @@ export function AboutSection({
                     Leadership ({leadershipCount})
                   </h4>
                 </div>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {experiences
                     .filter((e) => e.type === 'leadership')
                     .map((exp, idx) => (
@@ -446,7 +447,7 @@ export function AboutSection({
                           <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
                             {exp.organization}
                           </p>
-                          <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                          <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                             {exp.impact}
                           </p>
                         </div>
@@ -474,8 +475,10 @@ export function AboutSection({
                               >
                                 {link.platform === 'instagram' ? (
                                   <Instagram className="h-3 w-3 text-[#1D4ED8]" />
-                                ) : (
+                                ) : link.platform === 'youtube' ? (
                                   <Youtube className="h-3 w-3 text-red-600" />
+                                ) : (
+                                  <Globe className="h-3 w-3 text-sky-600" />
                                 )}
                                 <span>{link.label}</span>
                                 <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
@@ -523,7 +526,7 @@ export function AboutSection({
                           <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
                             {exp.organization}
                           </p>
-                          <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                          <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                             {exp.impact}
                           </p>
                         </div>
@@ -551,8 +554,10 @@ export function AboutSection({
                               >
                                 {link.platform === 'instagram' ? (
                                   <Instagram className="h-3 w-3 text-[#1D4ED8]" />
-                                ) : (
+                                ) : link.platform === 'youtube' ? (
                                   <Youtube className="h-3 w-3 text-red-600" />
+                                ) : (
+                                  <Globe className="h-3 w-3 text-sky-600" />
                                 )}
                                 <span>{link.label}</span>
                                 <ExternalLink className="h-2.5 w-2.5 text-slate-400" />
@@ -595,7 +600,7 @@ export function AboutSection({
                       <p className="mt-1 text-sm font-semibold text-[#1D4ED8]">
                         {exp.organization}
                       </p>
-                      <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                         {exp.impact}
                       </p>
                     </div>
@@ -641,8 +646,10 @@ export function AboutSection({
                           >
                             {link.platform === 'instagram' ? (
                               <Instagram className="h-3 w-3 text-[#1D4ED8]" />
-                            ) : (
+                            ) : link.platform === 'youtube' ? (
                               <Youtube className="h-3 w-3 text-red-600" />
+                            ) : (
+                              <Globe className="h-3 w-3 text-sky-600" />
                             )}
                             <span>{link.label}</span>
                             <ExternalLink className="h-2.5 w-2.5 text-slate-400" />

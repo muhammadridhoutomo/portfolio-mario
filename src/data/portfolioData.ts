@@ -58,7 +58,7 @@ export interface DocumentLink {
 export interface SocialLink {
   label: string;
   url: string;
-  platform: 'instagram' | 'youtube';
+  platform: 'instagram' | 'youtube' | 'website';
 }
 
 export interface ExperienceItem {
@@ -319,6 +319,30 @@ export const honorsAndAwards: HonorAward[] = [
     issuer: 'Situbondo Regency Government',
     badge: 'Merit Scholar',
   },
+  {
+    year: 'Mar 2023',
+    title: 'Best Completer Finisher Award, SEAMEO Science Olympiad (SEASO)',
+    issuer: 'SEAMEO RECSAM, Penang, Malaysia (International)',
+    badge: 'International',
+  },
+  {
+    year: 'Nov 2022',
+    title: '1st Place, Short Video Competition (UT Awards)',
+    issuer: 'Universitas Terbuka (Se-Tapal Kuda Regional)',
+    badge: 'Regional 1st',
+  },
+  {
+    year: 'May 2022',
+    title: '2nd Place, National Science Olympiad (OSN) Informatics',
+    issuer: 'Ministry of Education RI (Regency Level)',
+    badge: 'Informatics',
+  },
+  {
+    year: 'Aug 2021',
+    title: '1st Place, FLS2N Short Film Competition',
+    issuer: 'Ministry of Education RI (Regency Level)',
+    badge: 'Creative Film',
+  },
 ];
 
 export const experiences: ExperienceItem[] = [
@@ -414,6 +438,23 @@ export const experiences: ExperienceItem[] = [
         label: '@asets.its',
         url: 'https://www.instagram.com/asets.its/',
         platform: 'instagram',
+      },
+    ],
+  },
+  {
+    id: 'osis-sman1-situbondo',
+    organization: 'OSIS SMAN 1 Situbondo (OSIS BANG: Bangkitkan Aksi Nyata Ganesha)',
+    period: '2021 – 2022',
+    role: 'Vice Chairman',
+    type: 'leadership',
+    impact:
+      'Supervised 7 operational divisions (40+ student council members) and bridged the executive board, faculty advisors, MPK, and 26 student extracurriculars to align school-wide initiatives.',
+    metrics: ['7 Divisions · 40+ Members', '26 Extracurriculars', 'OSIS & MPK Liaison'],
+    links: [
+      {
+        label: 's.id/osissmasaberkibar',
+        url: 'https://s.id/osissmasaberkibar',
+        platform: 'website',
       },
     ],
   },
