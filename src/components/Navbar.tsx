@@ -90,26 +90,26 @@ export function Navbar({ onShowToast }: NavbarProps) {
     setMobileOpen(false);
   };
 
-  const handleDownloadCv = async () => {
+  const handleDownloadPortfolio = async () => {
     try {
-      const response = await fetch(personalInfo.cvUrl, { method: 'HEAD' });
+      const response = await fetch(personalInfo.portfolioUrl, { method: 'HEAD' });
       const contentType = response.headers.get('content-type') || '';
       if (response.ok && !contentType.includes('text/html')) {
         const link = document.createElement('a');
-        link.href = personalInfo.cvUrl;
-        link.download = personalInfo.cvFilename;
+        link.href = personalInfo.portfolioUrl;
+        link.download = personalInfo.portfolioFilename;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        onShowToast('Downloading CV...');
+        onShowToast('Downloading Portfolio PDF...');
       } else {
         onShowToast(
-          `Place your CV PDF at public/cv/${personalInfo.cvFilename} to activate instant downloads.`
+          `Place your Portfolio PDF at public${personalInfo.portfolioUrl} to activate instant downloads.`
         );
       }
     } catch {
       onShowToast(
-        `Place your CV PDF at public/cv/${personalInfo.cvFilename} to activate instant downloads.`
+        `Place your Portfolio PDF at public${personalInfo.portfolioUrl} to activate instant downloads.`
       );
     }
   };
@@ -182,11 +182,11 @@ export function Navbar({ onShowToast }: NavbarProps) {
           <div className="hidden items-center gap-3 md:flex">
             <button
               type="button"
-              onClick={handleDownloadCv}
+              onClick={handleDownloadPortfolio}
               className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0F294A] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#0F294A]/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
             >
               <Download className="h-4 w-4" />
-              <span>Download CV</span>
+              <span>Download Portfolio</span>
             </button>
           </div>
 
@@ -241,12 +241,12 @@ export function Navbar({ onShowToast }: NavbarProps) {
                     type="button"
                     onClick={() => {
                       setMobileOpen(false);
-                      handleDownloadCv();
+                      handleDownloadPortfolio();
                     }}
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F294A] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
                   >
                     <Download className="h-4 w-4" />
-                    <span>Download CV</span>
+                    <span>Download Portfolio</span>
                   </button>
                 </div>
               </div>

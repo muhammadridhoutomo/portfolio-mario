@@ -128,6 +128,7 @@ export interface CaseStudy {
   imageLabel: string;
   gallery: GallerySlot[];
   documents?: DocumentLink[];
+  pdfPreview?: DocumentLink;
   liveUrl?: string;
   youtubeUrl?: string;
 }
@@ -141,8 +142,8 @@ export const personalInfo = {
     'Final-year Information Systems undergraduate at Institut Teknologi Sepuluh Nopember (ITS) with a 3.77/4.00 GPA, UNSW Sydney × Unilever Digital Marketing certification (Strong Pass), and SAP S/4HANA certification. I bridge data analytics, enterprise information systems, and brand marketing strategy. My work spans machine learning decision support systems at PT INALUM, ISO document governance platforms at PT Pelindo TPS, a Top 5 national FMCG campaign for Unilever, and a 21M+ organic view digital campaign for GERIGI X UKM EXPO 2025.',
   portraitPillars: 'Data Analytics · Enterprise BI · Brand Strategy',
   profileImage: '/images/profile-mario.png',
-  cvUrl: '/cv/CV-Muhammad-Ridho-Utomo.pdf',
-  cvFilename: 'CV-Muhammad-Ridho-Utomo.pdf',
+  portfolioUrl: '/portfolio/PORTOFOLIO_MUHAMMAD_RIDHO_UTOMO.pdf',
+  portfolioFilename: 'PORTOFOLIO_MUHAMMAD_RIDHO_UTOMO.pdf',
   location: 'Surabaya, Indonesia',
   availability: 'Open to Full-Time, Internships & Strategic Collaborations',
   contact: {
@@ -430,6 +431,40 @@ export const experiences: ExperienceItem[] = [
         label: '@itseurekatv',
         url: 'https://www.youtube.com/@itseurekatv',
         platform: 'youtube',
+      },
+    ],
+  },
+  {
+    id: 'pesraf-2025',
+    organization: 'ELITE x PESRAF 2025',
+    period: 'Mar 2025 – Sep 2025',
+    role: 'Head of Media Production Sub-Division',
+    type: 'organization',
+    impact:
+      'Directed end-to-end video and motion production for the faculty sports and arts festival, delivering the teaser, motion bumpers, match coverage, and aftermovie.',
+    metrics: ['Teaser & Aftermovie', 'Motion Bumpers', 'Full-Event Coverage'],
+    links: [
+      {
+        label: '@elitexpesraf',
+        url: 'https://www.instagram.com/elitexpesraf/',
+        platform: 'instagram',
+      },
+    ],
+  },
+  {
+    id: 'ini-lho-its-2025',
+    organization: 'INI LHO ITS! 2025',
+    period: 'Sep 2024 – Feb 2025',
+    role: 'Expert Staff of Regional Event',
+    type: 'organization',
+    impact:
+      'Led end-to-end planning, logistics, and on-site operations as PIC of Welcome Surabaya, accommodating 1,200+ high school participants from across Indonesia.',
+    metrics: ['1,200+ Participants', 'PIC Welcome Surabaya', 'National Outreach'],
+    links: [
+      {
+        label: '@inilhoits',
+        url: 'https://www.instagram.com/inilhoits/',
+        platform: 'instagram',
       },
     ],
   },
@@ -1319,13 +1354,19 @@ export const caseStudies: CaseStudy[] = [
       'Establishes a clear model-selection playbook pairing Bi-LSTM for immediate operational alerts with DFNN+CatBoost blending for multi-year smart city climate resilience.',
     role: 'Data exploration, time-series modeling, Bi-LSTM evaluation, and result interpretation.',
     stack: ['Python', 'Bi-LSTM', 'XGBoost', 'CatBoost', 'Deep Feedforward NN'],
-    image: '/images/project-02-smartcity.png',
-    imageLabel: 'Smart City Temperature Time-Series Forecast Curves',
-    gallery: [
+    image: '/images/smartcity/smartcity-cover.jpg',
+    imageLabel: 'Smart City Temperature Time-Series Research Report',
+    gallery: [],
+    pdfPreview: {
+      label: 'Full Research Report: Smart City Climate Temperature Forecasting (47 Pages)',
+      url: '/certificates/SMARTCITY_Climate_Forecasting_Report.pdf',
+      filename: 'SMARTCITY_Climate_Forecasting_Report.pdf',
+    },
+    documents: [
       {
-        src: '/images/project-02-smartcity.png',
-        label: 'Forecast Comparison Plot',
-        caption: 'Bi-LSTM vs Ensemble Blending vs XGBoost temperature predictions.',
+        label: 'Full Research Report (PDF)',
+        url: '/certificates/SMARTCITY_Climate_Forecasting_Report.pdf',
+        filename: 'SMARTCITY_Climate_Forecasting_Report.pdf',
       },
     ],
   },
@@ -1370,13 +1411,19 @@ export const caseStudies: CaseStudy[] = [
       'Demonstrates that engineered spatial-temporal interaction features yield >95% reliable hotspot confidence classification for wildfire early-warning pipelines.',
     role: 'Team Leader, EDA, spatial-temporal feature engineering, LightGBM modeling & evaluation.',
     stack: ['Python', 'CatBoost', 'LightGBM', 'XGBoost', 'Scikit-learn'],
-    image: '/images/project-03-forestfire.png',
-    imageLabel: 'Kalimantan Wildfire Gradient Boosting Benchmark',
-    gallery: [
+    image: '/images/kalimantan/kalimantan-cover.jpg',
+    imageLabel: 'Kalimantan Wildfire Gradient Boosting Research Report',
+    gallery: [],
+    pdfPreview: {
+      label: 'Full Research Report: Kalimantan Forest Fire Confidence Benchmark (42 Pages)',
+      url: '/certificates/KALIMANTAN_Forest_Fire_Report.pdf',
+      filename: 'KALIMANTAN_Forest_Fire_Report.pdf',
+    },
+    documents: [
       {
-        src: '/images/project-03-forestfire.png',
-        label: 'Model Benchmark & Feature Importance',
-        caption: 'CatBoost, LightGBM & XGBoost comparison with spatial-temporal predictors.',
+        label: 'Full Research Report (PDF)',
+        url: '/certificates/KALIMANTAN_Forest_Fire_Report.pdf',
+        filename: 'KALIMANTAN_Forest_Fire_Report.pdf',
       },
     ],
   },
@@ -1416,13 +1463,19 @@ export const caseStudies: CaseStudy[] = [
       'Provided an evidence-backed social listening map of public reactions to Presidential Regulation No. 59/2024, pinpointing sentiment themes around hospital readiness and premium fairness.',
     role: 'Team Leader, competition proposal strategist, NLP preprocessing, EDA, and model evaluation.',
     stack: ['Python', 'Bi-LSTM', 'Word2Vec', 'NLTK', 'TextBlob', 'NLP'],
-    image: '/images/project-09-bpjs-nlp.png',
-    imageLabel: 'KRIS BPJS Twitter Sentiment & Word Cloud Analysis',
-    gallery: [
+    image: '/images/bpjs-nlp/bpjs-nlp-cover.jpg',
+    imageLabel: 'KRIS BPJS Twitter Sentiment Analysis Paper',
+    gallery: [],
+    pdfPreview: {
+      label: 'Full Research Paper: KRIS BPJS Public Sentiment Analysis (5 Pages)',
+      url: '/certificates/KRIS_BPJS_Sentiment_Analysis_Report.pdf',
+      filename: 'KRIS_BPJS_Sentiment_Analysis_Report.pdf',
+    },
+    documents: [
       {
-        src: '/images/project-09-bpjs-nlp.png',
-        label: 'Bi-LSTM Results & Word Clouds',
-        caption: 'Sentiment distribution (1,101 tweets) and Bi-LSTM vs LSTM/GRU benchmark.',
+        label: 'Full Research Paper (PDF)',
+        url: '/certificates/KRIS_BPJS_Sentiment_Analysis_Report.pdf',
+        filename: 'KRIS_BPJS_Sentiment_Analysis_Report.pdf',
       },
     ],
   },
@@ -1467,13 +1520,19 @@ export const caseStudies: CaseStudy[] = [
       'Exposes systemic cost-to-outcome inefficiency inside the largest patient segment, establishing a quantitative foundation for healthcare budget allocation.',
     role: 'Team Leader (workflow planning, statistical coordination, task delegation).',
     stack: ['R', 'RStudio', 'PCA', 'K-Means Clustering', 'Data Visualization'],
-    image: '/images/project-01-health-clustering.png',
-    imageLabel: 'Indonesia Healthcare PCA & K-Means Cluster Analysis',
-    gallery: [
+    image: '/images/healthcare/healthcare-cover.jpg',
+    imageLabel: 'Indonesia Healthcare PCA & K-Means Research Report',
+    gallery: [],
+    pdfPreview: {
+      label: 'Full Research Report: Indonesian Healthcare Cost & Recovery Clustering (20 Pages)',
+      url: '/certificates/HEALTHCARE_Cost_Efficiency_Clustering_Report.pdf',
+      filename: 'HEALTHCARE_Cost_Efficiency_Clustering_Report.pdf',
+    },
+    documents: [
       {
-        src: '/images/project-01-health-clustering.png',
-        label: 'Cluster Segmentation Plot',
-        caption: 'PCA projection of the 3 healthcare cost-efficiency & recovery clusters.',
+        label: 'Full Research Report (PDF)',
+        url: '/certificates/HEALTHCARE_Cost_Efficiency_Clustering_Report.pdf',
+        filename: 'HEALTHCARE_Cost_Efficiency_Clustering_Report.pdf',
       },
     ],
   },

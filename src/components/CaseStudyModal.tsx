@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Cpu,
+  Download,
   ExternalLink,
   FileText,
   Globe,
@@ -167,8 +168,49 @@ export function CaseStudyModal({
                 {project.tagline}
               </p>
 
-              {/* Smooth Continuous Sliding Image Gallery */}
-              {activeSlide && (
+              {/* Embedded PDF Document Viewer (when pdfPreview is configured) */}
+              {project.pdfPreview ? (
+                <div className="mt-5">
+                  <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+                    <div className="w-full bg-slate-100">
+                      <iframe
+                        src={`${project.pdfPreview.url}#view=FitH`}
+                        title={project.pdfPreview.label}
+                        className="h-[460px] w-full sm:h-[520px]"
+                      />
+                    </div>
+                    <div className="flex flex-col justify-between gap-2.5 border-t border-slate-100 bg-slate-50/90 px-4 py-3 sm:flex-row sm:items-center">
+                      <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
+                        <FileText className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
+                        <span className="font-semibold text-[#0F294A]">
+                          {project.pdfPreview.label}
+                        </span>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <a
+                          href={project.pdfPreview.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5 text-[11px] font-bold text-[#0F294A] transition-colors hover:border-[#1D4ED8] hover:bg-sky-100"
+                        >
+                          <span>Open Fullscreen</span>
+                          <ExternalLink className="h-3 w-3 text-[#1D4ED8]" />
+                        </a>
+                        <a
+                          href={project.pdfPreview.url}
+                          download={project.pdfPreview.filename}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F294A] px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-[#1D4ED8]"
+                        >
+                          <Download className="h-3 w-3 text-sky-300" />
+                          <span>Download PDF</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                /* Smooth Continuous Sliding Image Gallery */
+                activeSlide && (
                 <div className="mt-5">
                   <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900/5">
@@ -282,6 +324,7 @@ export function CaseStudyModal({
                     </div>
                   </div>
                 </div>
+                )
               )}
 
               {/* Key Metrics Cards Grid */}
