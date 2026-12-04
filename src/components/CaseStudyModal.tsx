@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { TouchEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Award,
@@ -29,31 +29,59 @@ interface CaseStudyModalProps {
   onNavigate: (direction: 'prev' | 'next') => void;
 }
 
+const gallerySlideVariants = {
+  enter: (direction: number) => ({
+    x: direction >= 0 ? '100%' : '-100%',
+    opacity: 0.45,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+  },
+  exit: (direction: number) => ({
+    x: direction >= 0 ? '-100%' : '100%',
+    opacity: 0.45,
+  }),
+};
+
 export function CaseStudyModal({
   project,
   onClose,
   onNavigate,
 }: CaseStudyModalProps) {
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     setActiveGalleryIdx(0);
+    setSlideDirection(1);
   }, [project?.id]);
 
-  const gallerySlides = project
-    ? project.gallery.length > 0
-      ? project.gallery
-      : [
-          {
-            src: project.image,
-            label: project.imageLabel,
-            caption: project.tagline,
-          },
-        ]
-    : [];
+  const gallerySlides = useMemo(
+    () =>
+      project
+        ? project.gallery.length > 0
+          ? project.gallery
+          : [
+              {
+                src: project.image,
+                label: project.imageLabel,
+                caption: project.tagline,
+              },
+            ]
+        : [],
+    [project]
+  );
+
+  const safeGalleryIdx =
+    gallerySlides.length > 0
+      ? Math.min(activeGalleryIdx, gallerySlides.length - 1)
+      : 0;
 
   const goToPrevSlide = () => {
     if (gallerySlides.length <= 1) return;
+    setSlideDirection(-1);
     setActiveGalleryIdx(
       (prev) => (prev - 1 + gallerySlides.length) % gallerySlides.length
     );
@@ -61,8 +89,58 @@ export function CaseStudyModal({
 
   const goToNextSlide = () => {
     if (gallerySlides.length <= 1) return;
+    setSlideDirection(1);
     setActiveGalleryIdx((prev) => (prev + 1) % gallerySlides.length);
   };
+
+  const goToSlide = (targetIdx: number) => {
+    if (targetIdx === safeGalleryIdx || gallerySlides.length <= 1) return;
+    setSlideDirection(targetIdx > safeGalleryIdx ? 1 : -1);
+    setActiveGalleryIdx(targetIdx);
+  };
+
+  const handleGalleryTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    if (gallerySlides.length <= 1 || e.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
+    const touch = e.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleGalleryTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || gallerySlides.length <= 1 || e.changedTouches.length === 0) {
+      return;
+    }
+    const touch = e.changedTouches[0];
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+
+    // Trigger slide only on deliberate horizontal swipe so vertical modal scroll stays smooth
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+      if (deltaX < 0) {
+        goToNextSlide();
+      } else {
+        goToPrevSlide();
+      }
+    }
+  };
+
+  // Gently preload adjacent slides for instant transitions without heavy simultaneous GPU layers
+  useEffect(() => {
+    if (gallerySlides.length <= 1) return;
+    const nextIdx = (safeGalleryIdx + 1) % gallerySlides.length;
+    const prevIdx =
+      (safeGalleryIdx - 1 + gallerySlides.length) % gallerySlides.length;
+    const urls = [gallerySlides[nextIdx]?.src, gallerySlides[prevIdx]?.src];
+    urls.forEach((src) => {
+      if (!src) return;
+      const img = new Image();
+      img.src = src;
+    });
+  }, [safeGalleryIdx, gallerySlides]);
 
   useEffect(() => {
     if (!project) return;
@@ -87,7 +165,7 @@ export function CaseStudyModal({
     };
   }, [project, onClose, onNavigate]);
 
-  const activeSlide = gallerySlides[activeGalleryIdx] ?? null;
+  const activeSlide = gallerySlides[safeGalleryIdx] ?? null;
 
   return (
     <AnimatePresence>
@@ -111,7 +189,7 @@ export function CaseStudyModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.26, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl"
+            className="flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xl"
           >
             {/* Sticky Modal Header */}
             <div className="flex items-start justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-5 py-4 backdrop-blur-md sm:px-7 sm:py-5">
@@ -162,7 +240,7 @@ export function CaseStudyModal({
             </div>
 
             {/* Scrollable Body */}
-            <div className="custom-scrollbar flex-1 overflow-y-auto px-5 py-6 sm:px-7">
+            <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7">
               {/* Tagline Lead */}
               <p className="text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
                 {project.tagline}
@@ -172,13 +250,46 @@ export function CaseStudyModal({
               {project.pdfPreview ? (
                 <div className="mt-5">
                   <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-                    <div className="w-full bg-slate-100">
+                    {/* Desktop / Tablet inline PDF viewer */}
+                    <div className="hidden w-full bg-slate-100 md:block">
                       <iframe
                         src={`${project.pdfPreview.url}#view=FitH`}
                         title={project.pdfPreview.label}
-                        className="h-[460px] w-full sm:h-[520px]"
+                        className="h-[520px] w-full"
                       />
                     </div>
+
+                    {/* Mobile-friendly report cover preview (mobile browsers struggle with PDF iframes) */}
+                    <div className="bg-slate-100/90 p-4 md:hidden">
+                      <a
+                        href={project.pdfPreview.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative mx-auto block aspect-[3/4] max-h-[340px] w-full max-w-[260px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+                      >
+                        <div className="absolute inset-0">
+                          <SmartImage
+                            src={project.image}
+                            alt={project.pdfPreview.label}
+                            label={project.imageLabel}
+                            variant="project"
+                            categoryBadge={project.category}
+                            projectNumber={project.number}
+                            className="h-full w-full"
+                            fit="cover"
+                            objectPosition="top"
+                            eager
+                            disableHoverZoom
+                          />
+                        </div>
+                        <span className="absolute inset-x-3 bottom-3 z-20 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0F294A]/92 px-3 py-2 text-xs font-bold text-white shadow-md backdrop-blur-sm">
+                          <FileText className="h-3.5 w-3.5 text-sky-300" />
+                          <span>Tap to View Full PDF</span>
+                          <ExternalLink className="h-3 w-3 text-sky-200" />
+                        </span>
+                      </a>
+                    </div>
+
                     <div className="flex flex-col justify-between gap-2.5 border-t border-slate-100 bg-slate-50/90 px-4 py-3 sm:flex-row sm:items-center">
                       <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
                         <FileText className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
@@ -186,7 +297,7 @@ export function CaseStudyModal({
                           {project.pdfPreview.label}
                         </span>
                       </div>
-                      <div className="flex shrink-0 items-center gap-2">
+                      <div className="flex shrink-0 flex-wrap items-center gap-2">
                         <a
                           href={project.pdfPreview.url}
                           target="_blank"
@@ -209,57 +320,43 @@ export function CaseStudyModal({
                   </div>
                 </div>
               ) : (
-                /* Smooth Continuous Sliding Image Gallery */
+                /* Responsive Cross-Device Sliding Image Gallery */
                 activeSlide && (
                 <div className="mt-5">
                   <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900/5">
-                      <motion.div
-                        animate={{ x: `-${activeGalleryIdx * 100}%` }}
-                        transition={{
-                          type: 'spring',
-                          stiffness: 240,
-                          damping: 30,
-                          mass: 0.85,
-                        }}
-                        drag={gallerySlides.length > 1 ? 'x' : false}
-                        dragConstraints={{ left: 0, right: 0 }}
-                        dragElastic={0.18}
-                        onDragEnd={(_, info) => {
-                          if (info.offset.x < -50 || info.velocity.x < -400) {
-                            goToNextSlide();
-                          } else if (
-                            info.offset.x > 50 ||
-                            info.velocity.x > 400
-                          ) {
-                            goToPrevSlide();
-                          }
-                        }}
-                        className={`flex h-full w-full will-change-transform ${
-                          gallerySlides.length > 1
-                            ? 'cursor-grab active:cursor-grabbing'
-                            : ''
-                        }`}
-                      >
-                        {gallerySlides.map((slot) => (
-                          <div
-                            key={slot.src}
-                            className="h-full min-w-full shrink-0"
-                          >
-                            <SmartImage
-                              src={slot.src}
-                              alt={slot.label}
-                              label={slot.label}
-                              variant="project"
-                              categoryBadge={project.category}
-                              projectNumber={project.number}
-                              className="h-full w-full"
-                              eager
-                              disableHoverZoom
-                            />
-                          </div>
-                        ))}
-                      </motion.div>
+                    <div
+                      onTouchStart={handleGalleryTouchStart}
+                      onTouchEnd={handleGalleryTouchEnd}
+                      className="relative aspect-[16/10] w-full touch-pan-y select-none overflow-hidden bg-[#0B172A] sm:aspect-[16/9]"
+                    >
+                      <AnimatePresence initial={false} custom={slideDirection}>
+                        <motion.div
+                          key={activeSlide.src}
+                          custom={slideDirection}
+                          variants={gallerySlideVariants}
+                          initial="enter"
+                          animate="center"
+                          exit="exit"
+                          transition={{
+                            duration: 0.28,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="absolute inset-0 h-full w-full"
+                        >
+                          <SmartImage
+                            src={activeSlide.src}
+                            alt={activeSlide.label}
+                            label={activeSlide.label}
+                            variant="project"
+                            categoryBadge={project.category}
+                            projectNumber={project.number}
+                            className="h-full w-full"
+                            fit="contain"
+                            eager
+                            disableHoverZoom
+                          />
+                        </motion.div>
+                      </AnimatePresence>
 
                       {gallerySlides.length > 1 && (
                         <>
@@ -267,7 +364,7 @@ export function CaseStudyModal({
                             type="button"
                             onClick={goToPrevSlide}
                             aria-label="Previous photo"
-                            className="absolute left-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/60 text-white shadow-md backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-[#0F294A] active:scale-95"
+                            className="absolute left-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/65 text-white shadow-md backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-[#0F294A] active:scale-95 sm:left-3"
                           >
                             <ChevronLeft className="h-5 w-5" />
                           </button>
@@ -275,12 +372,12 @@ export function CaseStudyModal({
                             type="button"
                             onClick={goToNextSlide}
                             aria-label="Next photo"
-                            className="absolute right-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/60 text-white shadow-md backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-[#0F294A] active:scale-95"
+                            className="absolute right-2.5 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-slate-900/65 text-white shadow-md backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-[#0F294A] active:scale-95 sm:right-3"
                           >
                             <ChevronRight className="h-5 w-5" />
                           </button>
-                          <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-full bg-slate-900/70 px-2.5 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
-                            {activeGalleryIdx + 1} / {gallerySlides.length}
+                          <span className="pointer-events-none absolute bottom-2.5 right-2.5 z-20 rounded-full bg-slate-900/75 px-2.5 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md sm:bottom-3 sm:right-3">
+                            {safeGalleryIdx + 1} / {gallerySlides.length}
                           </span>
                         </>
                       )}
@@ -309,9 +406,9 @@ export function CaseStudyModal({
                             <button
                               key={slot.src}
                               type="button"
-                              onClick={() => setActiveGalleryIdx(index)}
+                              onClick={() => goToSlide(index)}
                               className={`cursor-pointer rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all duration-200 ${
-                                activeGalleryIdx === index
+                                safeGalleryIdx === index
                                   ? 'bg-[#0F294A] text-white shadow-2xs'
                                   : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
                               }`}

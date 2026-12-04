@@ -107,14 +107,16 @@ export function HeroSection({ activeTrack }: HeroSectionProps) {
               <div className="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#0F294A]/15 via-sky-400/20 to-[#1D4ED8]/15 blur-xl" />
 
               <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-3 shadow-xl shadow-slate-900/5">
-                <div className="group relative aspect-[4/4.6] overflow-hidden rounded-xl">
-                  <SmartImage
-                    src={personalInfo.profileImage}
-                    alt="Portrait of Muhammad Ridho Utomo (Mario)"
-                    label="Portrait Photo · Hero Profile"
-                    variant="profile"
-                    className="h-full w-full rounded-xl"
-                  />
+                <div className="group relative aspect-[4/4.6] w-full overflow-hidden rounded-xl">
+                  <div className="absolute inset-0">
+                    <SmartImage
+                      src={personalInfo.profileImage}
+                      alt="Portrait of Muhammad Ridho Utomo (Mario)"
+                      label="Portrait Photo · Hero Profile"
+                      variant="profile"
+                      className="h-full w-full rounded-xl"
+                    />
+                  </div>
                 </div>
 
                 <div className="mt-3 rounded-xl border border-slate-100 bg-slate-50/90 px-4 py-3">

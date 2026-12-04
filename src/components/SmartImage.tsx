@@ -11,6 +11,8 @@ interface SmartImageProps {
   className?: string;
   eager?: boolean;
   disableHoverZoom?: boolean;
+  fit?: 'cover' | 'contain';
+  objectPosition?: 'center' | 'top';
 }
 
 export function SmartImage({
@@ -23,6 +25,8 @@ export function SmartImage({
   className = '',
   eager = false,
   disableHoverZoom = false,
+  fit = 'cover',
+  objectPosition = 'center',
 }: SmartImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -43,20 +47,25 @@ export function SmartImage({
             src={src}
             alt={alt}
             onError={() => setHasError(true)}
-            className="relative z-10 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            className="absolute inset-0 z-10 block h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
       );
     }
 
+    const fitClass = fit === 'contain' ? 'object-contain' : 'object-cover';
+    const positionClass =
+      objectPosition === 'top' ? 'object-top' : 'object-center';
+    const bgClass = fit === 'contain' ? 'bg-[#0B172A]' : 'bg-slate-100';
+
     return (
-      <div className={`relative overflow-hidden bg-slate-100 ${className}`}>
+      <div className={`relative overflow-hidden ${bgClass} ${className}`}>
         <img
           src={src}
           alt={alt}
           onError={() => setHasError(true)}
           draggable={false}
-          className={`h-full w-full select-none object-cover ${
+          className={`absolute inset-0 block h-full w-full select-none ${fitClass} ${positionClass} ${
             disableHoverZoom
               ? ''
               : 'transition-transform duration-500 group-hover:scale-105'

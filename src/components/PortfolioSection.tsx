@@ -138,16 +138,19 @@ export function PortfolioSection({
       }`}
     >
       {/* Project Visual Header */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100">
-        <SmartImage
-          src={project.image}
-          alt={project.title}
-          label={project.imageLabel}
-          variant="project"
-          categoryBadge={project.category}
-          projectNumber={project.number}
-          className="h-full w-full"
-        />
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-slate-100">
+        <div className="absolute inset-0">
+          <SmartImage
+            src={project.image}
+            alt={project.title}
+            label={project.imageLabel}
+            variant="project"
+            categoryBadge={project.category}
+            projectNumber={project.number}
+            objectPosition={project.pdfPreview ? 'top' : 'center'}
+            className="h-full w-full"
+          />
+        </div>
         {/* Floating Number & Category Badges */}
         <div className="pointer-events-none absolute left-3.5 top-3.5 z-20 flex flex-wrap items-center gap-1.5 pr-3">
           <span className="rounded-lg bg-[#0F294A]/90 px-2.5 py-1 font-mono text-xs font-bold text-white shadow-xs backdrop-blur-sm">

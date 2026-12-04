@@ -104,7 +104,7 @@ export function CertificateModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.24, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-slate-200/80 bg-[#0F294A] px-6 py-5 text-white">
@@ -140,7 +140,7 @@ export function CertificateModal({
             </div>
 
             {/* Body */}
-            <div className="custom-scrollbar flex-1 overflow-y-auto p-6">
+            <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain p-6">
               {/* Credential Details Box */}
               <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 sm:grid-cols-2">
                 <div>
@@ -186,13 +186,36 @@ export function CertificateModal({
               {certificate.certificateUrl && (
                 <div className="mt-5">
                   {pdfAvailable ? (
-                    <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                      <iframe
-                        src={certificate.certificateUrl}
-                        title={certificate.title}
-                        className="h-72 w-full"
-                      />
-                    </div>
+                    <>
+                      <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-slate-100 sm:block">
+                        <iframe
+                          src={certificate.certificateUrl}
+                          title={certificate.title}
+                          className="h-72 w-full"
+                        />
+                      </div>
+                      <a
+                        href={certificate.certificateUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50/70 p-4 text-left transition-colors hover:bg-sky-100/70 sm:hidden"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#1D4ED8] shadow-xs ring-1 ring-sky-100">
+                            <FileText className="h-5 w-5" />
+                          </div>
+                          <div>
+                            <p className="text-xs font-bold text-[#0F294A]">
+                              Official Certificate Ready
+                            </p>
+                            <p className="mt-0.5 text-[11px] text-slate-600">
+                              Tap to open full PDF document
+                            </p>
+                          </div>
+                        </div>
+                        <ExternalLink className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
+                      </a>
+                    </>
                   ) : (
                     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-sky-300 bg-sky-50/50 p-6 text-center">
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#1D4ED8] shadow-xs ring-1 ring-sky-100">
