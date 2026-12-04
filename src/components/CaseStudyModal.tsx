@@ -327,7 +327,7 @@ export function CaseStudyModal({
                     <div
                       onTouchStart={handleGalleryTouchStart}
                       onTouchEnd={handleGalleryTouchEnd}
-                      className="relative aspect-[16/10] w-full touch-pan-y select-none overflow-hidden bg-[#0B172A] sm:aspect-[16/9]"
+                      className="relative aspect-[16/9] w-full touch-pan-y select-none overflow-hidden bg-slate-100"
                     >
                       <AnimatePresence initial={false} custom={slideDirection}>
                         <motion.div
@@ -351,7 +351,7 @@ export function CaseStudyModal({
                             categoryBadge={project.category}
                             projectNumber={project.number}
                             className="h-full w-full"
-                            fit="contain"
+                            fit="cover"
                             eager
                             disableHoverZoom
                           />
